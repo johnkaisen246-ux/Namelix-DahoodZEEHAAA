@@ -1,0 +1,1643 @@
+local _0xC = string.char
+local _0xT = {
+	[1] = {80,108,97,121,101,114,115},
+	[2] = {82,117,110,83,101,114,118,105,99,101},
+	[3] = {85,115,101,114,73,110,112,117,116,83,101,114,118,105,99,101},
+	[4] = {84,119,101,101,110,83,101,114,118,105,99,101},
+	[5] = {87,111,114,107,115,112,97,99,101},
+	[6] = {67,111,114,101,71,117,105},
+	[7] = {83,111,117,110,100,83,101,114,118,105,99,101},
+	[8] = {72,116,116,112,83,101,114,118,105,99,101},
+	[9] = {86,105,114,116,117,97,108,73,110,112,117,116,77,97,110,97,103,101,114},
+	[10] = {95,78,97,109,101,108,105,120,67,108,101,97,110,117,112},
+	[11] = {78,97,109,101,108,105,120,68,97,104,111,111,100,95,67,111,110,102,105,103,115},
+	[12] = {100,101,102,97,117,108,116},
+	[13] = {78,97,109,101,108,105,120},
+	[14] = {49,46,48,46,48},
+	[15] = {78,97,109,101,108,105,120,32,47,32,81,117,105,120,111,116,101,32,83,99,114,105,112,116,115},
+	[16] = {78,101,103,114,111,115,32,79,114,105,101,110,116,97,108},
+	[17] = {80,104,105,108,105,112,112,105,110,101,115},
+	[18] = {114,98,120,97,115,115,101,116,105,100,58,47,47,55,50,49,50,51,57,57,54,48,52},
+	[19] = {72,117,109,97,110,111,105,100,82,111,111,116,80,97,114,116},
+	[20] = {82,101,118,111,108,118,101,114},
+	[21] = {66,111,100,121,69,102,102,101,99,116,115},
+	[22] = {75,46,79},
+	[23] = {75,79},
+	[24] = {71,82,65,66,66,73,78,71,95,67,79,78,83,84,82,65,73,78,84},
+	[25] = {72,117,109,97,110,111,105,100},
+	[26] = {80,108,97,121,101,114,71,117,105},
+	[27] = {78,97,109,101,108,105,120,95},
+	[28] = {78,97,109,101,108,105,120,65,117,100,105,111},
+	[29] = {67,108,105,99,107,67,117,101,95},
+}
+
+local _0xCache = {}
+local function _0xS(i)
+	local hit = _0xCache[i]
+	if hit then return hit end
+	local b = _0xT[i]
+	local out = _0xC(unpack(b))
+	_0xCache[i] = out
+	return out
+end
+
+local _0xG = game
+local _0xSrv = {
+	Players = _0xG:GetService(_0xS(1)),
+	RunService = _0xG:GetService(_0xS(2)),
+	UserInputService = _0xG:GetService(_0xS(3)),
+	TweenService = _0xG:GetService(_0xS(4)),
+	Workspace = _0xG:GetService(_0xS(5)),
+	CoreGui = _0xG:GetService(_0xS(6)),
+	SoundService = _0xG:GetService(_0xS(7)),
+	HttpService = _0xG:GetService(_0xS(8)),
+	VirtualInputManager = _0xG:GetService(_0xS(9)),
+}
+
+local _0xLP = _0xSrv.Players.LocalPlayer
+
+if getgenv and type(getgenv()[_0xS(10)]) == "function" then
+	pcall(getgenv()[_0xS(10)])
+end
+
+local _0xR = {
+	Connections = {}, Instances = {}, EspRegistry = {}, PartCollisionCache = {},
+	HitboxCache = {}, PlayerHookRegistry = {}, ActivePage = "Home", SearchQuery = "",
+	IsUnloaded = false, AimLockEngaged = false, LockedTargetPlayer = nil, LockedTargetPart = nil,
+	SavedCameraType = nil,
+	SelectedPlayer = nil, SelectedPart = nil, SelectedDistance = math.huge, FovRadius = 115,
+	TeamCheckEnabled = false, CardRegistry = {}, RowRegistry = {}, ControlUpdaters = {},
+	HitboxApplyClock = 0, EspClock = 0, ClockAccum = 1, AudioPool = {}, AudioCursor = 1, LastSoundClock = 0,
+	ConfigFolder = _0xS(11), ConfigName = _0xS(12), MemoryConfigs = {}, SelectedConfigName = nil,
+	AtmFarmToken = 0, AtmStatusText = "Idle", AtmCycles = 0,
+	MetatableHooked = false, SeatsCleared = false, BannerToken = 0,
+	MacroActive = false,
+}
+
+local _0xCfg = {
+	WindowSize = UDim2.fromOffset(664, 398),
+	MobileCompactSize = UDim2.fromOffset(560, 340),
+	Palette = {
+		WindowBg = Color3.fromRGB(14, 17, 24), RailBg = Color3.fromRGB(20, 24, 35),
+		TopBg = Color3.fromRGB(22, 27, 40), CardBg = Color3.fromRGB(20, 24, 35),
+		CardHeaderBg = Color3.fromRGB(22, 27, 40), ControlBg = Color3.fromRGB(16, 20, 30),
+		ControlHover = Color3.fromRGB(32, 42, 64), Border = Color3.fromRGB(44, 56, 82),
+		BorderSoft = Color3.fromRGB(30, 38, 56), Text = Color3.fromRGB(238, 242, 250),
+		Muted = Color3.fromRGB(148, 160, 184), Accent = Color3.fromRGB(36, 72, 182),
+		AccentGlow = Color3.fromRGB(58, 102, 214),
+		NeonActive = Color3.fromRGB(22, 62, 188),
+		NeonPulse = Color3.fromRGB(42, 92, 224),
+		Off = Color3.fromRGB(62, 68, 84),
+		Danger = Color3.fromRGB(224, 78, 86), Success = Color3.fromRGB(72, 196, 126),
+		Shadow = Color3.fromRGB(0, 0, 0),
+	},
+	Brand = {
+		Name = _0xS(13), Version = _0xS(14), Credits = _0xS(15),
+		Region = _0xS(16), Country = _0xS(17), LogoAssetId = "98286225079870",
+		LogoId = "rbxthumb://type=Asset&id=98286225079870&w=420&h=420",
+		Font = Enum.Font.RobotoMono, SubFont = Enum.Font.RobotoMono, BodyFont = Enum.Font.RobotoMono,
+	},
+	Audio = {
+		Enabled = true, SoundId = _0xS(18), Volume = 0.45,
+		ClickPitch = 1, ToggleOnPitch = 1.12, ToggleOffPitch = 0.88, SliderPitch = 0.96, PoolSize = 6,
+	},
+	Hitbox = {
+		Enabled = true, Size = 20, TargetPart = _0xS(19), Transparency = 0.5,
+		CanCollide = false, ShowVisuals = true, DisableWhenDowned = true, LowHpRatio = 0.25,
+	},
+	AimLock = true, HardLock = true, Prediction = 0.165, AimSmoothing = 1, AimStrength = 1,
+	StickyLock = true, AimLockKeybind = Enum.KeyCode.E, AimLockHoldMode = true,
+	ShowFov = true, ShowTargetDot = true, SkipKO = true, SkipGrabbed = true,
+	Movement = {
+		SpeedEnabled = false, WalkSpeed = 28, JumpEnabled = false, JumpPower = 65,
+		NoclipEnabled = false, AutoMacroEnabled = false, MacroSpeed = 120,
+	},
+	Visuals = { EspEnabled = true, ChamsEnabled = true, HitboxEspEnabled = true, KoTags = true },
+	Camera = { FovEnabled = false, FieldOfView = 70 },
+	AutoFarmAtm = { Enabled = false, PunchInterval = 0.08, WaitWhenEmpty = 1, CollectRadius = 18, EquipCombat = true, ClearSeats = true, HookMainEvent = true, RepeatClicks = 4, BatchCooldown = 8 },
+}
+
+local _0xTabIcons = {
+	Home = "rbxassetid://10723407389",
+	Combat = "rbxassetid://10734975692",
+	Movement = "rbxassetid://10723424838",
+	Visuals = "rbxassetid://10723346959",
+	Settings = "rbxassetid://10734950309",
+}
+
+local function _0xSyncG()
+	if not getgenv then return end
+	local g = getgenv()
+	g.HitboxSize = Vector3.new(_0xCfg.Hitbox.Size, _0xCfg.Hitbox.Size, _0xCfg.Hitbox.Size)
+	g.TargetPart = _0xCfg.Hitbox.TargetPart
+	g.Enabled = _0xCfg.Hitbox.Enabled
+	g.Prediction = _0xCfg.Prediction
+	g.AimSmoothing = _0xCfg.AimSmoothing
+	g.AimStrength = _0xCfg.AimStrength
+	g.AimLock = _0xCfg.AimLock
+	g.AimLockKeybind = _0xCfg.AimLockKeybind
+end
+_0xSyncG()
+
+local function _0xConn(c) if c then table.insert(_0xR.Connections, c) end return c end
+local function _0xInst(i) if i then table.insert(_0xR.Instances, i) end return i end
+
+local function _0xNew(cls, props, kids)
+	local o = Instance.new(cls)
+	if props then for k, v in pairs(props) do if k ~= "Parent" then o[k] = v end end end
+	if kids then for _, ch in ipairs(kids) do ch.Parent = o end end
+	if props and props.Parent then o.Parent = props.Parent end
+	return o
+end
+
+local function _0xRnd(p, r) return _0xNew("UICorner", { CornerRadius = UDim.new(0, r or 6), Parent = p }) end
+local function _0xStk(p, col, t) return _0xNew("UIStroke", { Color = col or _0xCfg.Palette.Border, Thickness = t or 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Parent = p }) end
+
+local function _0xTween(inst, info, props)
+	local tw = _0xSrv.TweenService:Create(inst, info, props)
+	tw:Play()
+	return tw
+end
+
+local function _0xFlashNeon(stroke, fill, thumb, activeColor, restColor)
+	local neon = activeColor or _0xCfg.Palette.NeonPulse
+	local base = restColor or _0xCfg.Palette.Accent
+	if stroke then
+		stroke.Color = neon
+		stroke.Thickness = math.max(stroke.Thickness, 1.8)
+		_0xTween(stroke, TweenInfo.new(0.30, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Color = base,
+			Thickness = 1.2,
+		})
+	end
+	if fill then
+		fill.BackgroundColor3 = neon
+		_0xTween(fill, TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			BackgroundColor3 = base,
+		})
+	end
+	if thumb then
+		thumb.BackgroundColor3 = Color3.fromRGB(115, 152, 235)
+		_0xTween(thumb, TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			BackgroundColor3 = _0xCfg.Palette.Text,
+		})
+	end
+end
+
+local function _0xRoot()
+	if type(gethui) == "function" then
+		local ok, r = pcall(gethui)
+		if ok and typeof(r) == "Instance" then return r end
+	end
+	if pcall(function() return _0xSrv.CoreGui.Name end) then return _0xSrv.CoreGui end
+	return _0xLP:WaitForChild(_0xS(26))
+end
+
+local _0xGui = _0xInst(_0xNew("ScreenGui", {
+	Name = _0xS(27) .. tostring(math.random(10000, 99999)),
+	ResetOnSpawn = false, IgnoreGuiInset = true, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, Parent = _0xRoot(),
+}))
+local _0xSndFolder = _0xInst(_0xNew("Folder", { Name = _0xS(28), Parent = _0xGui }))
+
+local function _0xBuildAudio()
+	table.clear(_0xR.AudioPool)
+	for i = 1, _0xCfg.Audio.PoolSize do
+		table.insert(_0xR.AudioPool, _0xNew("Sound", {
+			Name = _0xS(29) .. i, SoundId = _0xCfg.Audio.SoundId, Volume = _0xCfg.Audio.Volume,
+			PlaybackSpeed = _0xCfg.Audio.ClickPitch, RollOffMode = Enum.RollOffMode.Linear, Parent = _0xSndFolder,
+		}))
+	end
+end
+_0xBuildAudio()
+
+local function _0xPlay(pitch, scale)
+	if _0xR.IsUnloaded or not _0xCfg.Audio.Enabled then return end
+	if #_0xR.AudioPool == 0 then _0xBuildAudio() end
+	local s = _0xR.AudioPool[_0xR.AudioCursor]
+	_0xR.AudioCursor = (_0xR.AudioCursor % #_0xR.AudioPool) + 1
+	if not s then return end
+	s.SoundId = _0xCfg.Audio.SoundId
+	s.Volume = math.clamp(_0xCfg.Audio.Volume * (scale or 1), 0, 2)
+	s.PlaybackSpeed = pitch or _0xCfg.Audio.ClickPitch
+	pcall(function() s.TimePosition = 0 s:Play() end)
+end
+
+local function _0xRestPart(part)
+	local snap = _0xR.HitboxCache[part]
+	if snap and part and part.Parent then
+		pcall(function() part.Size, part.Transparency, part.CanCollide, part.Massless = snap.Size, snap.Transparency, snap.CanCollide, snap.Massless end)
+	end
+	_0xR.HitboxCache[part] = nil
+end
+
+local function _0xRestAll()
+	for p in pairs(_0xR.HitboxCache) do _0xRestPart(p) end
+	table.clear(_0xR.HitboxCache)
+end
+
+local function _0xDowned(char)
+	if not _0xCfg.Hitbox.DisableWhenDowned or not char then return false end
+	local be = char:FindFirstChild(_0xS(21))
+	if be then
+		local k1, k2 = be:FindFirstChild(_0xS(22)), be:FindFirstChild(_0xS(23))
+		if (k1 and k1.Value == true) or (k2 and k2.Value == true) then return true end
+	end
+	if char:FindFirstChild(_0xS(24)) ~= nil then return true end
+	local h = char:FindFirstChildOfClass(_0xS(25))
+	if h and (h.Health <= 0 or (h.Health / math.max(h.MaxHealth, 1)) <= _0xCfg.Hitbox.LowHpRatio or h.Health <= 20 or h.PlatformStand) then return true end
+	return false
+end
+
+local function _0xUpdBox(plr)
+	if _0xR.IsUnloaded or not plr or plr == _0xLP then return end
+	local g = getgenv and getgenv()
+	local en = (g and g.Enabled ~= nil) and g.Enabled or _0xCfg.Hitbox.Enabled
+	local pn = (g and type(g.TargetPart) == "string") and g.TargetPart or _0xCfg.Hitbox.TargetPart
+	local sz = (g and typeof(g.HitboxSize) == "Vector3") and g.HitboxSize or Vector3.new(_0xCfg.Hitbox.Size, _0xCfg.Hitbox.Size, _0xCfg.Hitbox.Size)
+	local ch = plr.Character
+	local tp = ch and ch:FindFirstChild(pn)
+	if not (tp and tp:IsA("BasePart")) then return end
+	if not en or _0xDowned(ch) then _0xRestPart(tp) return end
+	if not _0xR.HitboxCache[tp] then
+		_0xR.HitboxCache[tp] = { Size = tp.Size, Transparency = tp.Transparency, CanCollide = tp.CanCollide, Massless = tp.Massless }
+	end
+	pcall(function() tp.Size, tp.Transparency, tp.CanCollide, tp.Massless = sz, _0xCfg.Hitbox.ShowVisuals and _0xCfg.Hitbox.Transparency or 1, _0xCfg.Hitbox.CanCollide, true end)
+end
+
+local function _0xApplyBoxes()
+	for _, p in ipairs(_0xSrv.Players:GetPlayers()) do _0xUpdBox(p) end
+end
+
+local function _0xClearEspForPlayer(plr)
+	local entry = _0xR.EspRegistry[plr]
+	if not entry then return end
+	if entry.Billboard then pcall(function() entry.Billboard:Destroy() end) end
+	if entry.Highlight then pcall(function() entry.Highlight:Destroy() end) end
+	if entry.Box then pcall(function() entry.Box:Destroy() end) end
+	_0xR.EspRegistry[plr] = nil
+end
+
+local function _0xClearEsp()
+	for plr in pairs(_0xR.EspRegistry) do
+		_0xClearEspForPlayer(plr)
+	end
+	table.clear(_0xR.EspRegistry)
+end
+
+local function _0xEnsureEspEntry(plr)
+	if not plr or plr == _0xLP or _0xR.IsUnloaded then return nil end
+	local entry = _0xR.EspRegistry[plr]
+	if not entry then
+		entry = {}
+		_0xR.EspRegistry[plr] = entry
+	end
+	local ch = plr.Character
+	local head = ch and ch:FindFirstChild("Head")
+	local hrp = ch and ch:FindFirstChild(_0xS(19))
+	local anchor = head or hrp
+	if not ch or not anchor then return entry end
+
+	if _0xCfg.Visuals.EspEnabled then
+		if not entry.Billboard or entry.Billboard.Parent ~= anchor then
+			if entry.Billboard then pcall(function() entry.Billboard:Destroy() end) end
+			local bb = Instance.new("BillboardGui")
+			bb.Name = "NamelixEspTag"
+			bb.Adornee = anchor
+			bb.Size = UDim2.fromOffset(140, 34)
+			bb.StudsOffset = Vector3.new(0, 2.4, 0)
+			bb.AlwaysOnTop = true
+			bb.Parent = anchor
+
+			local lbl = Instance.new("TextLabel")
+			lbl.Name = "Label"
+			lbl.Size = UDim2.fromScale(1, 1)
+			lbl.BackgroundTransparency = 1
+			lbl.Font = _0xCfg.Brand.SubFont
+			lbl.TextSize = 11
+			lbl.TextStrokeTransparency = 0.25
+			lbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+			lbl.TextColor3 = _0xCfg.Palette.Text
+			lbl.Parent = bb
+			entry.Billboard = bb
+			entry.Label = lbl
+		end
+	elseif entry.Billboard then
+		pcall(function() entry.Billboard:Destroy() end)
+		entry.Billboard, entry.Label = nil, nil
+	end
+
+	if _0xCfg.Visuals.ChamsEnabled then
+		if not entry.Highlight or entry.Highlight.Parent ~= ch then
+			if entry.Highlight then pcall(function() entry.Highlight:Destroy() end) end
+			local hl = Instance.new("Highlight")
+			hl.Name = "NamelixChams"
+			hl.Adornee = ch
+			hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+			hl.FillColor = Color3.fromRGB(58, 102, 214)
+			hl.OutlineColor = Color3.fromRGB(165, 200, 255)
+			hl.FillTransparency = 0.45
+			hl.OutlineTransparency = 0.05
+			hl.Parent = ch
+			entry.Highlight = hl
+		end
+	elseif entry.Highlight then
+		pcall(function() entry.Highlight:Destroy() end)
+		entry.Highlight = nil
+	end
+
+	local pn = _0xCfg.Hitbox.TargetPart or _0xS(19)
+	local boxPart = ch:FindFirstChild(pn) or hrp
+	if _0xCfg.Visuals.HitboxEspEnabled and boxPart and boxPart:IsA("BasePart") then
+		if not entry.Box or entry.Box.Adornee ~= boxPart then
+			if entry.Box then pcall(function() entry.Box:Destroy() end) end
+			local box = Instance.new("BoxHandleAdornment")
+			box.Name = "NamelixHitboxEsp"
+			box.Adornee = boxPart
+			box.AlwaysOnTop = true
+			box.ZIndex = 5
+			box.Color3 = Color3.fromRGB(72, 196, 126)
+			box.Transparency = 0.72
+			box.Parent = _0xGui
+			entry.Box = box
+		end
+	elseif entry.Box then
+		pcall(function() entry.Box:Destroy() end)
+		entry.Box = nil
+	end
+
+	return entry
+end
+
+local function _0xUpdateEsp()
+	if _0xR.IsUnloaded then return end
+	local myHrp = _0xLP.Character and _0xLP.Character:FindFirstChild(_0xS(19))
+	local activePlrs = {}
+	for _, plr in ipairs(_0xSrv.Players:GetPlayers()) do
+		if plr ~= _0xLP then
+			activePlrs[plr] = true
+			local entry = _0xEnsureEspEntry(plr)
+			local ch = plr.Character
+			local hum = ch and ch:FindFirstChildOfClass(_0xS(25))
+			local hrp = ch and ch:FindFirstChild(_0xS(19))
+			local downed = _0xDowned(ch)
+			local dist = (myHrp and hrp) and math.floor((myHrp.Position - hrp.Position).Magnitude) or 0
+			local hp = hum and math.floor(hum.Health) or 0
+
+			if entry and entry.Label then
+				local koSuffix = (_0xCfg.Visuals.KoTags and downed) and " [K.O.]" or ""
+				entry.Label.Text = string.format("%s | %d HP | %dm%s", plr.Name, hp, dist, koSuffix)
+				entry.Label.TextColor3 = downed and _0xCfg.Palette.Danger or _0xCfg.Palette.Text
+			end
+			if entry and entry.Highlight then
+				if downed then
+					entry.Highlight.FillColor = Color3.fromRGB(224, 78, 86)
+					entry.Highlight.OutlineColor = Color3.fromRGB(255, 140, 146)
+				else
+					entry.Highlight.FillColor = Color3.fromRGB(58, 102, 214)
+					entry.Highlight.OutlineColor = Color3.fromRGB(165, 200, 255)
+				end
+			end
+			if entry and entry.Box and entry.Box.Adornee then
+				local part = entry.Box.Adornee
+				entry.Box.Size = part.Size
+				entry.Box.Color3 = downed and _0xCfg.Palette.Danger or Color3.fromRGB(72, 196, 126)
+			end
+		end
+	end
+	for plr in pairs(_0xR.EspRegistry) do
+		if not activePlrs[plr] then
+			_0xClearEspForPlayer(plr)
+		end
+	end
+end
+
+local function _0xRebuildEsp()
+	_0xClearEsp()
+	_0xUpdateEsp()
+end
+
+local function _0xHookEsp(plr)
+	if not plr or plr == _0xLP then return end
+	_0xConn(plr.CharacterAdded:Connect(function()
+		task.defer(function()
+			if not _0xR.IsUnloaded then _0xUpdateEsp() end
+		end)
+	end))
+end
+
+local function _0xWatchBox(p)
+	if not p or p == _0xLP or _0xR.PlayerHookRegistry[p] then return end
+	local c = p.CharacterAdded:Connect(function() task.defer(function() _0xUpdBox(p) _0xUpdateEsp() end) end)
+	_0xR.PlayerHookRegistry[p] = c
+	_0xConn(c)
+end
+
+local _0xAim = { TargetParts = { _0xS(19), "Head", "UpperTorso", "Torso" }, Selected = nil, SelectedPart = nil, SelectedDistance = math.huge }
+
+local function _0xRestoreCamType()
+	local cam = _0xSrv.Workspace.CurrentCamera
+	if cam and _0xR.SavedCameraType then
+		pcall(function() cam.CameraType = _0xR.SavedCameraType end)
+	end
+	_0xR.SavedCameraType = nil
+end
+
+local function _0xClrLock()
+	_0xR.LockedTargetPlayer, _0xR.LockedTargetPart, _0xAim.Selected, _0xAim.SelectedPart, _0xAim.SelectedDistance = nil, nil, nil, nil, math.huge
+	_0xRestoreCamType()
+end
+
+local function _0xIsKO(char)
+	if not char then return false end
+	local be = char:FindFirstChild(_0xS(21))
+	if be then
+		local k1, k2 = be:FindFirstChild(_0xS(22)), be:FindFirstChild(_0xS(23))
+		if (k1 and k1.Value == true) or (k2 and k2.Value == true) then return true end
+	end
+	local h = char:FindFirstChildOfClass(_0xS(25))
+	return h ~= nil and h.Health <= 0
+end
+
+local function _0xIsGrab(char) return char and char:FindFirstChild(_0xS(24)) ~= nil or false end
+
+local function _0xTargetable(plr, cam, fovChk)
+	if not plr or plr == _0xLP then return false end
+	if _0xR.TeamCheckEnabled and _0xLP.Team and plr.Team == _0xLP.Team then return false end
+	local ch = plr.Character
+	local h = ch and ch:FindFirstChildOfClass(_0xS(25))
+	if not h or h.Health <= 0 then return false end
+	if _0xCfg.SkipKO and _0xIsKO(ch) then return false end
+	if _0xCfg.SkipGrabbed and _0xIsGrab(ch) then return false end
+	local part = ch:FindFirstChild(_0xCfg.Hitbox.TargetPart) or ch:FindFirstChild(_0xS(19)) or ch:FindFirstChild("Head")
+	if not (part and part:IsA("BasePart")) then return false end
+	if fovChk and cam then
+		local vp, vis = cam:WorldToViewportPoint(part.Position)
+		if not vis or vp.Z <= 0 then return false end
+		local ctr = Vector2.new(cam.ViewportSize.X * 0.5, cam.ViewportSize.Y * 0.5)
+		if (Vector2.new(vp.X, vp.Y) - ctr).Magnitude > _0xR.FovRadius then return false end
+	end
+	return true, part
+end
+
+local function _0xUpdLock()
+	local cam = _0xSrv.Workspace.CurrentCamera
+	if not cam then _0xAim.Selected, _0xAim.SelectedPart, _0xAim.SelectedDistance = nil, nil, math.huge return end
+	if _0xCfg.StickyLock and _0xR.LockedTargetPlayer then
+		local ok, p = _0xTargetable(_0xR.LockedTargetPlayer, cam, false)
+		if ok and p then _0xAim.Selected, _0xAim.SelectedPart = _0xR.LockedTargetPlayer, p return end
+		_0xClrLock()
+	end
+	local bp, bpart, bdist = nil, nil, math.huge
+	local ctr = Vector2.new(cam.ViewportSize.X * 0.5, cam.ViewportSize.Y * 0.5)
+	for _, p in ipairs(_0xSrv.Players:GetPlayers()) do
+		local ok, part = _0xTargetable(p, cam, true)
+		if ok and part then
+			local vp = cam:WorldToViewportPoint(part.Position)
+			local d = (Vector2.new(vp.X, vp.Y) - ctr).Magnitude
+			if d < bdist then bdist, bp, bpart = d, p, part end
+		end
+	end
+	_0xAim.Selected, _0xAim.SelectedPart, _0xAim.SelectedDistance = bp, bpart, bdist
+	local held = _0xSrv.UserInputService:IsKeyDown(_0xCfg.AimLockKeybind)
+	local act = _0xCfg.AimLock and (_0xR.AimLockEngaged or (_0xCfg.AimLockHoldMode and held))
+	if act and _0xCfg.StickyLock and not _0xR.LockedTargetPlayer and bp and bpart then
+		_0xR.LockedTargetPlayer, _0xR.LockedTargetPart = bp, bpart
+	end
+end
+
+local function _0xHookFarm()
+	if _0xR.MetatableHooked or not _0xCfg.AutoFarmAtm.HookMainEvent then return end
+	if type(getrawmetatable) == "function" and type(setreadonly) == "function" and type(newcclosure) == "function" and type(getnamecallmethod) == "function" then
+		local ok = pcall(function()
+			local gm = getrawmetatable(_0xG)
+			setreadonly(gm, false)
+			local old = gm.__namecall
+			gm.__namecall = newcclosure(function(self, ...)
+				local m = getnamecallmethod()
+				if not _0xR.IsUnloaded and _0xCfg.AutoFarmAtm.Enabled and _0xCfg.AutoFarmAtm.HookMainEvent then
+					if (checkcaller and not checkcaller()) and m == "FireServer" and tostring(self) == "MainEvent" then
+						if type(getcallingscript) == "function" and tostring(getcallingscript()) ~= "Framework" then
+							return nil
+						end
+					end
+					if (checkcaller and not checkcaller()) and m == "Kick" then
+						return nil
+					end
+				end
+				return old(self, ...)
+			end)
+			_0xR.MetatableHooked = true
+		end)
+		if ok then return end
+	end
+	if type(hookmetamethod) ~= "function" or type(getnamecallmethod) ~= "function" then return end
+	local ok = pcall(function()
+		local old
+		old = hookmetamethod(_0xG, "__namecall", function(self, ...)
+			local m = getnamecallmethod()
+			if not _0xR.IsUnloaded and _0xCfg.AutoFarmAtm.Enabled and _0xCfg.AutoFarmAtm.HookMainEvent then
+				if (m == "FireServer" or m == "InvokeServer") and tostring(self) == "MainEvent" then
+					local a1 = select(1, ...)
+					if type(a1) == "string" and (a1:lower():find("ban") or a1:lower():find("cheat") or a1:lower():find("kick")) then return nil end
+				end
+			end
+			return old(self, ...)
+		end)
+		_0xR.MetatableHooked = true
+	end)
+	if not ok then _0xR.MetatableHooked = false end
+end
+
+local function _0xClearSeats()
+	if _0xR.SeatsCleared or not _0xCfg.AutoFarmAtm.ClearSeats then return end
+	pcall(function()
+		for _, d in ipairs(_0xSrv.Workspace:GetDescendants()) do
+			if d:IsA("Seat") or d:IsA("VehicleSeat") then
+				d.Disabled, d.CanTouch = true, false
+				pcall(function() d:Destroy() end)
+			end
+		end
+	end)
+	_0xR.SeatsCleared = true
+end
+
+local function _0xFindAtm()
+	local hrp = _0xLP.Character and _0xLP.Character:FindFirstChild(_0xS(19))
+	local cashiers = _0xSrv.Workspace:FindFirstChild("Cashiers")
+	local cands = {}
+	if cashiers then
+		for _, v in ipairs(cashiers:GetChildren()) do
+			local head = v:FindFirstChild("Head")
+			local hum = v:FindFirstChildOfClass(_0xS(25)) or v:FindFirstChild("Humanoid")
+			if head and hum and hum.Health > 0 then
+				table.insert(cands, { Model = v, Part = head, Humanoid = hum })
+			end
+		end
+	end
+	if #cands == 0 then
+		local ig = _0xSrv.Workspace:FindFirstChild("Ignored")
+		local sh = ig and ig:FindFirstChild("Shop")
+		for _, root in ipairs({ cashiers, sh, _0xSrv.Workspace }) do
+			if root then
+				for _, obj in ipairs(root:GetDescendants()) do
+					if obj:IsA("Model") or obj:IsA("BasePart") then
+						local n = obj.Name:lower()
+						if n:find("cashregister") or n:find("atm") or n:find("register") then
+							local part = obj:IsA("BasePart") and obj or (obj:FindFirstChild("Open") or obj:FindFirstChildWhichIsA("BasePart"))
+							local h = obj:FindFirstChildOfClass(_0xS(25))
+							if part and (not h or h.Health > 0) then table.insert(cands, { Model = obj, Part = part, Humanoid = h }) end
+						end
+					end
+				end
+			end
+		end
+	end
+	if not hrp or #cands == 0 then return cands[1] end
+	table.sort(cands, function(a, b) return (a.Part.Position - hrp.Position).Magnitude < (b.Part.Position - hrp.Position).Magnitude end)
+	return cands[1]
+end
+
+local function _0xGrabCash(rad)
+	local hrp = _0xLP.Character and _0xLP.Character:FindFirstChild(_0xS(19))
+	local drop = _0xSrv.Workspace:FindFirstChild("Ignored") and _0xSrv.Workspace.Ignored:FindFirstChild("Drop")
+	if not hrp or not drop then return 0, 0 end
+	local n = 0
+	local remaining = 0
+	for _, v in ipairs(drop:GetDescendants()) do
+		if v:IsA("ClickDetector") and v.Parent and v.Parent:IsA("BasePart") and v.Parent.Name:find("Money") then
+			if (v.Parent.Position - hrp.Position).Magnitude <= rad then
+				remaining = remaining + 1
+				if type(fireclickdetector) == "function" then
+					for _ = 1, 3 do
+						if not v or not v.Parent or not v.Parent.Parent then break end
+						pcall(fireclickdetector, v)
+						n = n + 1
+					end
+				end
+			end
+		end
+	end
+	return n, remaining
+end
+
+local function _0xAtmCycle(tok)
+	if _0xR.IsUnloaded or not _0xCfg.AutoFarmAtm.Enabled or _0xR.AtmFarmToken ~= tok then return false, "Stopped" end
+	if _0xCfg.AutoFarmAtm.HookMainEvent then _0xHookFarm() end
+	if _0xCfg.AutoFarmAtm.ClearSeats then _0xClearSeats() end
+	local tgt = _0xFindAtm()
+	if not tgt or not tgt.Part then
+		local idleGot = _0xGrabCash(_0xCfg.AutoFarmAtm.CollectRadius + 16)
+		return false, idleGot > 0 and ("Collected +" .. idleGot) or "No ATM Found"
+	end
+	local atmPos = tgt.Part.Position
+	local ch = _0xLP.Character
+	if not (ch and ch:FindFirstChild(_0xS(19))) then return false, "No Character" end
+	if _0xCfg.AutoFarmAtm.EquipCombat then
+		local bp = _0xLP:FindFirstChildOfClass("Backpack")
+		local cbt = ch:FindFirstChild("Combat") or (bp and bp:FindFirstChild("Combat"))
+		if cbt and cbt:IsA("Tool") and cbt.Parent ~= ch then pcall(function() cbt.Parent = ch end) end
+	end
+	local tries = 0
+	while _0xCfg.AutoFarmAtm.Enabled and _0xR.AtmFarmToken == tok and not _0xR.IsUnloaded do
+		if not tgt.Part.Parent or (tgt.Humanoid and tgt.Humanoid.Health <= 0) then break end
+		tries = tries + 1
+		if tries > 220 then break end
+		local hrp = _0xLP.Character and _0xLP.Character:FindFirstChild(_0xS(19))
+		if hrp then
+			hrp.CFrame = tgt.Part.CFrame * CFrame.new(0, -2.5, 3)
+		end
+		local tool = _0xLP.Character and _0xLP.Character:FindFirstChildOfClass("Tool")
+		if tool then
+			local bursts = math.clamp(_0xCfg.AutoFarmAtm.RepeatClicks or 4, 1, 10)
+			for _ = 1, bursts do
+				if not _0xCfg.AutoFarmAtm.Enabled or _0xR.AtmFarmToken ~= tok then break end
+				pcall(function() tool:Activate() end)
+			end
+		end
+		_0xGrabCash(_0xCfg.AutoFarmAtm.CollectRadius)
+		task.wait(_0xCfg.AutoFarmAtm.PunchInterval)
+	end
+	_0xR.AtmCycles = _0xR.AtmCycles + 1
+	local got = 0
+	local collectRadius = math.max(_0xCfg.AutoFarmAtm.CollectRadius + 14, 28)
+	for step = 1, 24 do
+		if not _0xCfg.AutoFarmAtm.Enabled or _0xR.AtmFarmToken ~= tok or _0xR.IsUnloaded then break end
+		local hrp = _0xLP.Character and _0xLP.Character:FindFirstChild(_0xS(19))
+		if hrp then
+			hrp.CFrame = CFrame.new(atmPos + Vector3.new(0, -1.5, 2.5))
+		end
+		local tool = _0xLP.Character and _0xLP.Character:FindFirstChildOfClass("Tool")
+		if tool and step <= 6 then
+			pcall(function() tool:Activate() end)
+		end
+		local clicks, rem = _0xGrabCash(collectRadius)
+		got = got + clicks
+		if rem == 0 and step >= 3 then
+			break
+		end
+		task.wait(0.22)
+	end
+	return true, string.format("Cycle #%d (+%d cash)", _0xR.AtmCycles, got)
+end
+
+local function _0xFitSize(baseSize)
+	local cam = _0xSrv.Workspace.CurrentCamera
+	local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
+	local w = math.min(baseSize.X.Offset, math.max(360, vp.X - 32))
+	local h = math.min(baseSize.Y.Offset, math.max(240, vp.Y - 32))
+	return UDim2.fromOffset(w, h)
+end
+
+local _0xWin = _0xInst(_0xNew("Frame", {
+	Name = "NamelixWindow",
+	AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.5),
+	Size = _0xFitSize(_0xCfg.WindowSize),
+	BackgroundColor3 = _0xCfg.Palette.WindowBg,
+	BorderSizePixel = 0, Active = true, ZIndex = 2, Parent = _0xGui,
+}))
+_0xRnd(_0xWin, 10) _0xStk(_0xWin, _0xCfg.Palette.Border, 1.2)
+
+local _0xTop = _0xNew("Frame", { Name = "TopBar", Size = UDim2.new(1, 0, 0, 46), BackgroundColor3 = _0xCfg.Palette.TopBg, BorderSizePixel = 0, ZIndex = 3, Parent = _0xWin })
+_0xRnd(_0xTop, 10)
+_0xNew("Frame", { Size = UDim2.new(1, 0, 0, 12), Position = UDim2.new(0, 0, 1, -12), BackgroundColor3 = _0xCfg.Palette.TopBg, BorderSizePixel = 0, ZIndex = 3, Parent = _0xTop })
+
+local _0xRailW = 68
+local _0xRail = _0xNew("Frame", { Name = "NavRail", Size = UDim2.new(0, _0xRailW, 1, -46), Position = UDim2.fromOffset(0, 46), BackgroundColor3 = _0xCfg.Palette.RailBg, BorderSizePixel = 0, ZIndex = 3, Parent = _0xWin })
+_0xRnd(_0xRail, 10)
+_0xNew("Frame", { Size = UDim2.new(0, 12, 1, 0), Position = UDim2.new(1, -12, 0, 0), BackgroundColor3 = _0xCfg.Palette.RailBg, BorderSizePixel = 0, ZIndex = 3, Parent = _0xRail })
+_0xNew("Frame", { Size = UDim2.new(1, 0, 0, 12), BackgroundColor3 = _0xCfg.Palette.RailBg, BorderSizePixel = 0, ZIndex = 3, Parent = _0xRail })
+
+local _0xNavStack = _0xNew("Frame", { Size = UDim2.new(1, -8, 1, -16), Position = UDim2.fromOffset(4, 8), BackgroundTransparency = 1, ZIndex = 4, Parent = _0xRail })
+_0xNew("UIListLayout", { Padding = UDim.new(0, 6), HorizontalAlignment = Enum.HorizontalAlignment.Center, Parent = _0xNavStack })
+
+local _0xLogoH = _0xNew("Frame", { Size = UDim2.fromOffset(30, 30), Position = UDim2.new(0, 10, 0.5, -15), BackgroundColor3 = _0xCfg.Palette.CardBg, BorderSizePixel = 0, ZIndex = 4, Parent = _0xTop })
+_0xRnd(_0xLogoH, 15) _0xStk(_0xLogoH, _0xCfg.Palette.Accent, 1.2)
+_0xRnd(_0xNew("ImageLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Image = _0xCfg.Brand.LogoId, ScaleType = Enum.ScaleType.Crop, ZIndex = 5, Parent = _0xLogoH }), 15)
+
+local _0xTitle = _0xNew("TextLabel", {
+	Size = UDim2.new(1, -240, 1, 0), Position = UDim2.fromOffset(48, 0), BackgroundTransparency = 1,
+	Font = _0xCfg.Brand.Font, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = _0xCfg.Palette.Text,
+	Text = (_0xLP and _0xLP.Name or "Player") .. "  |  Home", ZIndex = 4, Parent = _0xTop,
+})
+
+local _0xSrchW = _0xNew("Frame", { Size = UDim2.fromOffset(118, 26), Position = UDim2.new(1, -196, 0.5, -13), BackgroundColor3 = _0xCfg.Palette.ControlBg, BorderSizePixel = 0, ZIndex = 4, Parent = _0xTop })
+_0xRnd(_0xSrchW, 6) _0xStk(_0xSrchW, _0xCfg.Palette.Border, 1)
+local _0xSrch = _0xNew("TextButton", {
+	Size = UDim2.new(1, -12, 1, 0), Position = UDim2.fromOffset(6, 0), BackgroundTransparency = 1, Font = _0xCfg.Brand.BodyFont,
+	TextSize = 11, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = _0xCfg.Palette.Muted, Text = "Search..",
+	AutoButtonColor = false, ZIndex = 5, Parent = _0xSrchW,
+})
+
+local _0xMin = _0xNew("TextButton", { Size = UDim2.fromOffset(28, 26), Position = UDim2.new(1, -70, 0.5, -13), BackgroundColor3 = _0xCfg.Palette.ControlBg, Font = _0xCfg.Brand.SubFont, TextSize = 13, TextColor3 = _0xCfg.Palette.Text, Text = "-", AutoButtonColor = false, ZIndex = 4, Parent = _0xTop })
+_0xRnd(_0xMin, 6) _0xStk(_0xMin, _0xCfg.Palette.Border, 1)
+local _0xCls = _0xNew("TextButton", { Size = UDim2.fromOffset(28, 26), Position = UDim2.new(1, -36, 0.5, -13), BackgroundColor3 = _0xCfg.Palette.ControlBg, Font = _0xCfg.Brand.SubFont, TextSize = 12, TextColor3 = _0xCfg.Palette.Danger, Text = "X", AutoButtonColor = false, ZIndex = 4, Parent = _0xTop })
+_0xRnd(_0xCls, 6) _0xStk(_0xCls, _0xCfg.Palette.Border, 1)
+
+local _0xLockBtn = _0xNew("TextButton", { Name = "NamelixMobileLock", Size = UDim2.fromOffset(92, 34), Position = UDim2.new(1, -108, 0.5, -17), BackgroundColor3 = _0xCfg.Palette.TopBg, Font = _0xCfg.Brand.SubFont, TextSize = 12, TextColor3 = _0xCfg.Palette.Text, Text = "LOCK: OFF", AutoButtonColor = false, ZIndex = 6, Parent = _0xGui })
+_0xRnd(_0xLockBtn, 8)
+local _0xLockStk = _0xStk(_0xLockBtn, _0xCfg.Palette.Border, 1.4)
+
+local _0xMacroBtn = _0xNew("TextButton", {
+	Name = "NamelixMacroBtn",
+	Size = UDim2.fromOffset(64, 64),
+	Position = UDim2.new(1, -92, 0.5, 42),
+	BackgroundColor3 = _0xCfg.Palette.TopBg,
+	Font = _0xCfg.Brand.Font,
+	TextSize = 11,
+	TextColor3 = _0xCfg.Palette.Text,
+	Text = "Macro",
+	AutoButtonColor = false,
+	Visible = false,
+	ZIndex = 7,
+	Parent = _0xGui,
+})
+_0xRnd(_0xMacroBtn, 999)
+local _0xMacroStk = _0xStk(_0xMacroBtn, _0xCfg.Palette.Accent, 2)
+
+local _0xFov = _0xNew("Frame", { Name = "NamelixFov", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(_0xR.FovRadius * 2, _0xR.FovRadius * 2), BackgroundTransparency = 1, Visible = false, ZIndex = 2, Parent = _0xGui })
+_0xRnd(_0xFov, 999)
+local _0xFovStk = _0xStk(_0xFov, _0xCfg.Palette.Accent, 1.5)
+
+local _0xDot = _0xNew("Frame", { Name = "NamelixTargetDot", AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(10, 10), BackgroundColor3 = _0xCfg.Palette.AccentGlow, BorderSizePixel = 0, Visible = false, ZIndex = 7, Parent = _0xGui })
+_0xRnd(_0xDot, 999)
+
+local _0xFoot = _0xNew("Frame", { Name = "FooterBar", Size = UDim2.new(1, -(_0xRailW + 1), 0, 22), Position = UDim2.new(0, _0xRailW + 1, 1, -22), BackgroundColor3 = _0xCfg.Palette.RailBg, BorderSizePixel = 0, ZIndex = 5, Parent = _0xWin })
+_0xNew("TextLabel", { Size = UDim2.new(0.5, -12, 1, 0), Position = UDim2.fromOffset(12, 0), BackgroundTransparency = 1, Font = _0xCfg.Brand.SubFont, TextSize = 10, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = _0xCfg.Palette.Muted, Text = "version " .. _0xCfg.Brand.Version .. "  |  " .. _0xCfg.Brand.Name, Parent = _0xFoot })
+_0xNew("TextLabel", { Size = UDim2.new(0.5, -12, 1, 0), Position = UDim2.new(0.5, 0, 0, 0), BackgroundTransparency = 1, Font = _0xCfg.Brand.SubFont, TextSize = 10, TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = _0xCfg.Palette.AccentGlow, Text = _0xCfg.Brand.Region .. ", " .. _0xCfg.Brand.Country, Parent = _0xFoot })
+
+local _0xGlow = _0xNew("Frame", { Name = "BottomGlowBand", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, _0xRailW + 1, 1, -18), Size = UDim2.new(1, -(_0xRailW + 1), 0, 44), BackgroundColor3 = _0xCfg.Palette.Accent, BorderSizePixel = 0, ClipsDescendants = true, Active = false, ZIndex = 4, Parent = _0xWin })
+_0xNew("UIGradient", {
+	Rotation = 90,
+	Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, _0xCfg.Palette.WindowBg), ColorSequenceKeypoint.new(0.45, Color3.fromRGB(36, 72, 182)), ColorSequenceKeypoint.new(0.78, Color3.fromRGB(42, 54, 168)), ColorSequenceKeypoint.new(1, _0xCfg.Palette.WindowBg) }),
+	Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.42, 0.84), NumberSequenceKeypoint.new(0.74, 0.62), NumberSequenceKeypoint.new(0.94, 0.88), NumberSequenceKeypoint.new(1, 1) }),
+	Parent = _0xGlow,
+})
+
+local _0xPill = _0xNew("Frame", { Name = "NamelixPill", Size = UDim2.fromOffset(124, 38), Position = UDim2.new(0, 14, 0.5, -19), BackgroundColor3 = _0xCfg.Palette.TopBg, BorderSizePixel = 0, Visible = false, Active = true, ZIndex = 3, Parent = _0xGui })
+_0xRnd(_0xPill, 19) _0xStk(_0xPill, _0xCfg.Palette.Accent, 1.4)
+_0xRnd(_0xNew("ImageLabel", { Size = UDim2.fromOffset(24, 24), Position = UDim2.new(0, 7, 0.5, -12), BackgroundTransparency = 1, Image = _0xCfg.Brand.LogoId, ScaleType = Enum.ScaleType.Crop, ZIndex = 4, Parent = _0xPill }), 12)
+local _0xPillBtn = _0xNew("TextButton", { Size = UDim2.new(1, -34, 1, 0), Position = UDim2.fromOffset(34, 0), BackgroundTransparency = 1, Font = _0xCfg.Brand.Font, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = _0xCfg.Palette.Text, Text = _0xCfg.Brand.Name, AutoButtonColor = false, ZIndex = 4, Parent = _0xPill })
+
+local function _0xDrag(tgt, hdl)
+	local act, origI, origF = nil, Vector3.zero, tgt.Position
+	_0xConn(hdl.InputBegan:Connect(function(inp)
+		if act then return end
+		if inp.UserInputType == Enum.UserInputType.Touch or inp.UserInputType == Enum.UserInputType.MouseButton1 then act, origI, origF = inp, inp.Position, tgt.Position end
+	end))
+	_0xConn(_0xSrv.UserInputService.InputChanged:Connect(function(inp)
+		if inp == act then
+			local d = inp.Position - origI
+			tgt.Position = UDim2.new(origF.X.Scale, origF.X.Offset + d.X, origF.Y.Scale, origF.Y.Offset + d.Y)
+		end
+	end))
+	_0xConn(_0xSrv.UserInputService.InputEnded:Connect(function(inp) if inp == act then act = nil end end))
+end
+_0xDrag(_0xWin, _0xTop)
+_0xDrag(_0xPill, _0xPill)
+_0xDrag(_0xLockBtn, _0xLockBtn)
+_0xDrag(_0xMacroBtn, _0xMacroBtn)
+
+local function _0xSyncMacroBtn()
+	_0xMacroBtn.Visible = _0xCfg.Movement.AutoMacroEnabled and not _0xR.IsUnloaded
+	if _0xR.MacroActive then
+		_0xMacroBtn.Text = "Macro\nON"
+		_0xMacroBtn.BackgroundColor3 = _0xCfg.Palette.NeonActive
+		_0xMacroStk.Color = _0xCfg.Palette.NeonPulse
+	else
+		_0xMacroBtn.Text = "Macro"
+		_0xMacroBtn.BackgroundColor3 = _0xCfg.Palette.TopBg
+		_0xMacroStk.Color = _0xCfg.Palette.Accent
+	end
+end
+
+local function _0xResetWalkSpeedIfIdle()
+	local ch = _0xLP.Character
+	local hm = ch and ch:FindFirstChildOfClass(_0xS(25))
+	if not hm then return end
+	if not _0xCfg.Movement.AutoMacroEnabled and not _0xCfg.Movement.SpeedEnabled then
+		hm.WalkSpeed = 16
+	elseif _0xCfg.Movement.SpeedEnabled then
+		hm.WalkSpeed = _0xCfg.Movement.WalkSpeed
+	end
+end
+
+local function _0xSetAutoMacro(enabled)
+	_0xCfg.Movement.AutoMacroEnabled = enabled and true or false
+	_0xR.MacroActive = _0xCfg.Movement.AutoMacroEnabled
+	_0xSyncMacroBtn()
+	if not _0xCfg.Movement.AutoMacroEnabled then
+		_0xResetWalkSpeedIfIdle()
+	end
+end
+
+_0xConn(_0xMacroBtn.MouseButton1Click:Connect(function()
+	if not _0xCfg.Movement.AutoMacroEnabled then return end
+	_0xR.MacroActive = not _0xR.MacroActive
+	_0xPlay(_0xR.MacroActive and _0xCfg.Audio.ToggleOnPitch or _0xCfg.Audio.ToggleOffPitch, 1)
+	_0xSyncMacroBtn()
+	_0xFlashNeon(_0xMacroStk, nil, nil, _0xCfg.Palette.NeonPulse, _0xR.MacroActive and _0xCfg.Palette.NeonActive or _0xCfg.Palette.Accent)
+	if not _0xR.MacroActive then
+		_0xResetWalkSpeedIfIdle()
+	end
+end))
+
+local _0xPages = {}
+local function _0xSetActivePage(name)
+	_0xR.ActivePage = name
+	_0xTitle.Text = (_0xLP and _0xLP.Name or "Player") .. "  |  " .. name
+	for pName, page in pairs(_0xPages) do
+		local active = (pName == name)
+		page.Holder.Visible = active
+		if page.Btn then
+			page.Btn.BackgroundColor3 = active and _0xCfg.Palette.ControlHover or _0xCfg.Palette.ControlBg
+			page.Stroke.Color = active and _0xCfg.Palette.Accent or _0xCfg.Palette.BorderSoft
+			page.Icon.ImageColor3 = active and _0xCfg.Palette.AccentGlow or _0xCfg.Palette.Muted
+			page.Label.TextColor3 = active and _0xCfg.Palette.Text or _0xCfg.Palette.Muted
+		end
+	end
+end
+
+local function _0xPage(name, iconId)
+	local holder = _0xNew("Frame", {
+		Name = name .. "Page",
+		Size = UDim2.new(1, -(_0xRailW + 16), 1, -76),
+		Position = UDim2.fromOffset(_0xRailW + 8, 52),
+		BackgroundTransparency = 1,
+		Visible = false,
+		ZIndex = 3,
+		Parent = _0xWin,
+	})
+	local left = _0xNew("ScrollingFrame", {
+		Size = UDim2.new(0.5, -4, 1, 0),
+		BackgroundTransparency = 1,
+		ScrollBarThickness = 2,
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		CanvasSize = UDim2.new(),
+		Parent = holder,
+	})
+	local right = _0xNew("ScrollingFrame", {
+		Size = UDim2.new(0.5, -4, 1, 0),
+		Position = UDim2.new(0.5, 4, 0, 0),
+		BackgroundTransparency = 1,
+		ScrollBarThickness = 2,
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		CanvasSize = UDim2.new(),
+		Parent = holder,
+	})
+	_0xNew("UIListLayout", { Padding = UDim.new(0, 8), Parent = left })
+	_0xNew("UIListLayout", { Padding = UDim.new(0, 8), Parent = right })
+
+	local navBtn = _0xNew("TextButton", {
+		Size = UDim2.new(1, 0, 0, 44),
+		BackgroundColor3 = _0xCfg.Palette.ControlBg,
+		Text = "",
+		AutoButtonColor = false,
+		ZIndex = 4,
+		Parent = _0xNavStack,
+	})
+	_0xRnd(navBtn, 6)
+	local navStk = _0xStk(navBtn, _0xCfg.Palette.BorderSoft, 1)
+
+	local icon = _0xNew("ImageLabel", {
+		Size = UDim2.fromOffset(18, 18),
+		Position = UDim2.new(0.5, -9, 0, 5),
+		BackgroundTransparency = 1,
+		Image = iconId or _0xTabIcons[name] or "",
+		ImageColor3 = _0xCfg.Palette.Muted,
+		ZIndex = 5,
+		Parent = navBtn,
+	})
+	local lbl = _0xNew("TextLabel", {
+		Size = UDim2.new(1, -4, 0, 14),
+		Position = UDim2.new(0, 2, 1, -17),
+		BackgroundTransparency = 1,
+		Font = _0xCfg.Brand.SubFont,
+		TextSize = 9,
+		TextColor3 = _0xCfg.Palette.Muted,
+		Text = name,
+		ZIndex = 5,
+		Parent = navBtn,
+	})
+
+	_0xConn(navBtn.MouseButton1Click:Connect(function()
+		_0xSetActivePage(name)
+		_0xPlay(_0xCfg.Audio.ClickPitch, 1)
+	end))
+
+	_0xPages[name] = { Holder = holder, Left = left, Right = right, Btn = navBtn, Stroke = navStk, Icon = icon, Label = lbl }
+	return left, right
+end
+
+local function _0xCard(parent, title)
+	local card = _0xNew("Frame", {
+		Size = UDim2.new(1, -4, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		BackgroundColor3 = _0xCfg.Palette.CardBg,
+		BorderSizePixel = 0,
+		Parent =		parent,
+	})
+	_0xRnd(card, 7) _0xStk(card, _0xCfg.Palette.Border, 1)
+	_0xNew("UIListLayout", { Padding = UDim.new(0, 6), Parent = card })
+	_0xNew("UIPadding", { PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 8), PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6), Parent = card })
+	_0xNew("TextLabel", { Size = UDim2.new(1, 0, 0, 18), BackgroundTransparency = 1, Font = _0xCfg.Brand.Font, TextSize = 11, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = _0xCfg.Palette.AccentGlow, Text = title, Parent = card })
+	return card
+end
+
+local function _0xSwitchRow(parent, label, initial, cb)
+	local state = initial and true or false
+	local row = _0xNew("Frame", {
+		Size = UDim2.new(1, -4, 0, 30),
+		BackgroundColor3 = _0xCfg.Palette.ControlBg,
+		BorderSizePixel = 0,
+		Parent = parent,
+	})
+	_0xRnd(row, 5)
+	local rowStk = _0xStk(row, _0xCfg.Palette.BorderSoft, 1)
+
+	_0xNew("TextLabel", {
+		Size = UDim2.new(1, -56, 1, 0),
+		Position = UDim2.fromOffset(8, 0),
+		BackgroundTransparency = 1,
+		Font = _0xCfg.Brand.BodyFont,
+		TextSize = 11,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextColor3 = _0xCfg.Palette.Text,
+		Text = label,
+		Parent = row,
+	})
+
+	local track = _0xNew("TextButton", {
+		Size = UDim2.fromOffset(38, 20),
+		Position = UDim2.new(1, -46, 0.5, -10),
+		BackgroundColor3 = state and _0xCfg.Palette.NeonActive or _0xCfg.Palette.Off,
+		Text = "",
+		AutoButtonColor = false,
+		Parent = row,
+	})
+	_0xRnd(track, 999)
+	local trackStk = _0xStk(track, state and _0xCfg.Palette.NeonPulse or _0xCfg.Palette.BorderSoft, 1.2)
+
+	local knob = _0xNew("Frame", {
+		Size = UDim2.fromOffset(16, 16),
+		Position = state and UDim2.new(1, -18, 0.5, -8) or UDim2.fromOffset(2, 2),
+		BackgroundColor3 = _0xCfg.Palette.Text,
+		BorderSizePixel = 0,
+		Parent = track,
+	})
+	_0xRnd(knob, 999)
+
+	table.insert(_0xR.RowRegistry, { Row = row, Key = label:lower() })
+
+	local function setVal(v, fire, flash)
+		state = v and true or false
+		_0xTween(track, TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			BackgroundColor3 = state and _0xCfg.Palette.NeonActive or _0xCfg.Palette.Off,
+		})
+		_0xTween(knob, TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Position = state and UDim2.new(1, -18, 0.5, -8) or UDim2.fromOffset(2, 2),
+			BackgroundColor3 = state and Color3.fromRGB(115, 152, 235) or _0xCfg.Palette.Text,
+		})
+		if flash then
+			if state then
+				_0xFlashNeon(rowStk, nil, knob, _0xCfg.Palette.NeonPulse, _0xCfg.Palette.Accent)
+				_0xFlashNeon(trackStk, nil, nil, _0xCfg.Palette.NeonPulse, _0xCfg.Palette.NeonActive)
+			else
+				rowStk.Color = _0xCfg.Palette.BorderSoft
+				trackStk.Color = _0xCfg.Palette.BorderSoft
+			end
+		else
+			rowStk.Color = state and _0xCfg.Palette.Accent or _0xCfg.Palette.BorderSoft
+			trackStk.Color = state and _0xCfg.Palette.NeonActive or _0xCfg.Palette.BorderSoft
+		end
+		if fire ~= false and cb then cb(state) end
+	end
+
+	_0xConn(track.MouseButton1Click:Connect(function()
+		setVal(not state, true, true)
+		_0xPlay(state and _0xCfg.Audio.ToggleOnPitch or _0xCfg.Audio.ToggleOffPitch, 1)
+	end))
+	return setVal
+end
+
+local function _0xSliderRow(parent, label, minV, maxV, step, initial, cb)
+	step = step or 1
+	local val = math.clamp(tonumber(initial) or minV, minV, maxV)
+	local dragging = false
+
+	local row = _0xNew("Frame", {
+		Size = UDim2.new(1, -4, 0, 40),
+		BackgroundColor3 = _0xCfg.Palette.ControlBg,
+		BorderSizePixel = 0,
+		Parent = parent,
+	})
+	_0xRnd(row, 5)
+	local rowStk = _0xStk(row, _0xCfg.Palette.BorderSoft, 1)
+
+	_0xNew("TextLabel", {
+		Size = UDim2.new(0.7, -8, 0, 18),
+		Position = UDim2.fromOffset(8, 3),
+		BackgroundTransparency = 1,
+		Font = _0xCfg.Brand.BodyFont,
+		TextSize = 10.5,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextColor3 = _0xCfg.Palette.Text,
+		Text = label,
+		Parent = row,
+	})
+	local valLbl = _0xNew("TextLabel", {
+		Size = UDim2.new(0.3, -8, 0, 18),
+		Position = UDim2.new(0.7, 0, 0, 3),
+		BackgroundTransparency = 1,
+		Font = _0xCfg.Brand.SubFont,
+		TextSize = 10.5,
+		TextXAlignment = Enum.TextXAlignment.Right,
+		TextColor3 = _0xCfg.Palette.AccentGlow,
+		Text = tostring(val),
+		Parent = row,
+	})
+
+	local bar = _0xNew("TextButton", {
+		Size = UDim2.new(1, -16, 0, 8),
+		Position = UDim2.new(0, 8, 1, -14),
+		BackgroundColor3 = _0xCfg.Palette.Off,
+		Text = "",
+		AutoButtonColor = false,
+		Parent = row,
+	})
+	_0xRnd(bar, 999)
+	local fill = _0xNew("Frame", {
+		Size = UDim2.fromScale(0, 1),
+		BackgroundColor3 = _0xCfg.Palette.Accent,
+		BorderSizePixel = 0,
+		Parent = bar,
+	})
+	_0xRnd(fill, 999)
+	local thumb = _0xNew("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(0, 0, 0.5, 0),
+		Size = UDim2.fromOffset(14, 14),
+		BackgroundColor3 = _0xCfg.Palette.Text,
+		BorderSizePixel = 0,
+		Parent = bar,
+	})
+	_0xRnd(thumb, 999)
+	local thumbStk = _0xStk(thumb, _0xCfg.Palette.NeonActive, 1.4)
+
+	table.insert(_0xR.RowRegistry, { Row = row, Key = label:lower() })
+
+	local function snap(v)
+		local snapped = minV + math.floor(((v - minV) / step) + 0.5) * step
+		return math.clamp(tonumber(string.format("%.4f", snapped)) or minV, minV, maxV)
+	end
+
+	local function setVal(v, fire, flash)
+		val = snap(v)
+		local alpha = (maxV == minV) and 0 or ((val - minV) / (maxV - minV))
+		fill.Size = UDim2.fromScale(alpha, 1)
+		thumb.Position = UDim2.new(alpha, 0, 0.5, 0)
+		valLbl.Text = tostring(val)
+		if flash then
+			valLbl.TextColor3 = _0xCfg.Palette.NeonPulse
+			_0xFlashNeon(rowStk, fill, thumb, _0xCfg.Palette.NeonPulse, _0xCfg.Palette.NeonActive)
+			_0xFlashNeon(thumbStk, nil, nil, _0xCfg.Palette.NeonPulse, _0xCfg.Palette.NeonActive)
+			_0xTween(valLbl, TweenInfo.new(0.30, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				TextColor3 = _0xCfg.Palette.AccentGlow,
+			})
+		end
+		if fire ~= false and cb then cb(val) end
+	end
+	setVal(val, false, false)
+
+	local function updateFromX(x, flash)
+		local w = math.max(bar.AbsoluteSize.X, 1)
+		local alpha = math.clamp((x - bar.AbsolutePosition.X) / w, 0, 1)
+		setVal(minV + alpha * (maxV - minV), true, flash)
+	end
+
+	_0xConn(bar.InputBegan:Connect(function(inp)
+		if inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			updateFromX(inp.Position.X, true)
+		end
+	end))
+	_0xConn(_0xSrv.UserInputService.InputChanged:Connect(function(inp)
+		if dragging and (inp.UserInputType == Enum.UserInputType.MouseMovement or inp.UserInputType == Enum.UserInputType.Touch) then
+			updateFromX(inp.Position.X, true)
+		end
+	end))
+	_0xConn(_0xSrv.UserInputService.InputEnded:Connect(function(inp)
+		if inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch then
+			dragging = false
+		end
+	end))
+
+	return setVal
+end
+
+local function _0xDropdownRow(parent, label, opts, initial, cb)
+	local idx = 1
+	for i, o in ipairs(opts) do if o == initial then idx = i break end end
+	local row = _0xNew("TextButton", { Size = UDim2.new(1, -4, 0, 28), BackgroundColor3 = _0xCfg.Palette.ControlBg, Font = _0xCfg.Brand.BodyFont, TextSize = 11, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = _0xCfg.Palette.Text, Text = "  " .. label .. ": " .. tostring(opts[idx] or ""), AutoButtonColor = false, Parent = parent })
+	_0xRnd(row, 5)
+	local rowStk = _0xStk(row, _0xCfg.Palette.BorderSoft, 1)
+	table.insert(_0xR.RowRegistry, { Row = row, Key = label:lower() })
+	local function setVal(v, fire)
+		for i, o in ipairs(opts) do if o == v then idx = i break end end
+		row.Text = "  " .. label .. ": " .. tostring(opts[idx] or v)
+		if fire ~= false and cb then cb(opts[idx] or v) end
+	end
+	_0xConn(row.MouseButton1Click:Connect(function()
+		idx = (idx % #opts) + 1
+		setVal(opts[idx], true)
+		_0xFlashNeon(rowStk, nil, nil, _0xCfg.Palette.NeonPulse, _0xCfg.Palette.Accent)
+	end))
+	return setVal
+end
+
+local function _0xActionRow(parent, label, cb)
+	local row = _0xNew("TextButton", { Size = UDim2.new(1, -4, 0, 28), BackgroundColor3 = _0xCfg.Palette.ControlBg, Font = _0xCfg.Brand.SubFont, TextSize = 11, TextColor3 = _0xCfg.Palette.Text, Text = label, AutoButtonColor = false, Parent = parent })
+	_0xRnd(row, 5)
+	local rowStk = _0xStk(row, _0xCfg.Palette.BorderSoft, 1)
+	table.insert(_0xR.RowRegistry, { Row = row, Key = label:lower() })
+	_0xConn(row.MouseButton1Click:Connect(function()
+		_0xFlashNeon(rowStk, nil, nil, _0xCfg.Palette.NeonPulse, _0xCfg.Palette.Accent)
+		if cb then cb() end
+	end))
+	return row
+end
+
+local function _0xSanitizeCfg(n) return tostring(n or "default"):gsub("[^%w_%-]", "_") end
+local function _0xListCfgs()
+	local out = {}
+	for k in pairs(_0xR.MemoryConfigs) do table.insert(out, k) end
+	table.sort(out)
+	return out
+end
+local function _0xSaveCfg(n)
+	local clean = _0xSanitizeCfg(n)
+	_0xR.MemoryConfigs[clean] = _0xSrv.HttpService:JSONEncode({
+		Hitbox = _0xCfg.Hitbox, AimLock = _0xCfg.AimLock, HardLock = _0xCfg.HardLock, Prediction = _0xCfg.Prediction,
+		AimSmoothing = _0xCfg.AimSmoothing, AimStrength = _0xCfg.AimStrength, StickyLock = _0xCfg.StickyLock,
+		FovRadius = _0xR.FovRadius, ShowFov = _0xCfg.ShowFov, ShowTargetDot = _0xCfg.ShowTargetDot,
+		SkipKO = _0xCfg.SkipKO, SkipGrabbed = _0xCfg.SkipGrabbed, Movement = _0xCfg.Movement,
+		Visuals = _0xCfg.Visuals, Camera = _0xCfg.Camera,
+		AutoFarmAtm = _0xCfg.AutoFarmAtm, Audio = { Enabled = _0xCfg.Audio.Enabled, Volume = _0xCfg.Audio.Volume },
+	})
+	_0xR.ConfigName, _0xR.SelectedConfigName = clean, clean
+	return clean
+end
+
+local function _0xApplyCfg(data)
+	if type(data) ~= "table" then return end
+	if type(data.HardLock) == "boolean" then _0xCfg.HardLock = data.HardLock end
+	if type(data.Movement) == "table" then
+		if type(data.Movement.AutoMacroEnabled) == "boolean" then _0xSetAutoMacro(data.Movement.AutoMacroEnabled) end
+		if type(data.Movement.MacroSpeed) == "number" then _0xCfg.Movement.MacroSpeed = data.Movement.MacroSpeed end
+	end
+	if type(data.Visuals) == "table" then
+		if type(data.Visuals.EspEnabled) == "boolean" then _0xCfg.Visuals.EspEnabled = data.Visuals.EspEnabled end
+		if type(data.Visuals.ChamsEnabled) == "boolean" then _0xCfg.Visuals.ChamsEnabled = data.Visuals.ChamsEnabled end
+		if type(data.Visuals.HitboxEspEnabled) == "boolean" then _0xCfg.Visuals.HitboxEspEnabled = data.Visuals.HitboxEspEnabled end
+		if type(data.Visuals.KoTags) == "boolean" then _0xCfg.Visuals.KoTags = data.Visuals.KoTags end
+	end
+	if type(data.AutoFarmAtm) == "table" then
+		if type(data.AutoFarmAtm.Enabled) == "boolean" then _0xCfg.AutoFarmAtm.Enabled = data.AutoFarmAtm.Enabled end
+		if type(data.AutoFarmAtm.PunchInterval) == "number" then _0xCfg.AutoFarmAtm.PunchInterval = data.AutoFarmAtm.PunchInterval end
+		if type(data.AutoFarmAtm.WaitWhenEmpty) == "number" then _0xCfg.AutoFarmAtm.WaitWhenEmpty = data.AutoFarmAtm.WaitWhenEmpty end
+		if type(data.AutoFarmAtm.CollectRadius) == "number" then _0xCfg.AutoFarmAtm.CollectRadius = data.AutoFarmAtm.CollectRadius end
+		if type(data.AutoFarmAtm.EquipCombat) == "boolean" then _0xCfg.AutoFarmAtm.EquipCombat = data.AutoFarmAtm.EquipCombat end
+		if type(data.AutoFarmAtm.ClearSeats) == "boolean" then _0xCfg.AutoFarmAtm.ClearSeats = data.AutoFarmAtm.ClearSeats end
+		if type(data.AutoFarmAtm.HookMainEvent) == "boolean" then _0xCfg.AutoFarmAtm.HookMainEvent = data.AutoFarmAtm.HookMainEvent end
+		if type(data.AutoFarmAtm.RepeatClicks) == "number" then _0xCfg.AutoFarmAtm.RepeatClicks = data.AutoFarmAtm.RepeatClicks end
+		if type(data.AutoFarmAtm.BatchCooldown) == "number" then _0xCfg.AutoFarmAtm.BatchCooldown = data.AutoFarmAtm.BatchCooldown end
+	end
+	if type(data.Audio) == "table" then
+		if type(data.Audio.Enabled) == "boolean" then _0xCfg.Audio.Enabled = data.Audio.Enabled end
+		if type(data.Audio.Volume) == "number" then _0xCfg.Audio.Volume = data.Audio.Volume end
+	end
+	for _, setter in ipairs(_0xR.ControlUpdaters) do pcall(setter) end
+	_0xSyncG()
+	_0xFov.Size = UDim2.fromOffset(_0xR.FovRadius * 2, _0xR.FovRadius * 2)
+	if _0xCfg.Camera.FovEnabled and _0xSrv.Workspace.CurrentCamera then
+		_0xSrv.Workspace.CurrentCamera.FieldOfView = _0xCfg.Camera.FieldOfView
+	end
+	if _0xCfg.Hitbox.Enabled then _0xApplyBoxes() else _0xRestAll() end
+	_0xRebuildEsp()
+end
+
+local function _0xLoadCfg(name)
+	local clean = _0xSanitizeCfg(name)
+	local raw = _0xR.MemoryConfigs[clean]
+	if type(raw) ~= "string" then return false end
+	local okJson, decoded = pcall(function() return _0xSrv.HttpService:JSONDecode(raw) end)
+	if not okJson or type(decoded) ~= "table" then return false end
+	_0xR.ConfigName, _0xR.SelectedConfigName = clean, clean
+	_0xApplyCfg(decoded)
+	return true
+end
+
+local HomeLeft, HomeRight = _0xPage("Home", _0xTabIcons.Home)
+local CombatLeft, CombatRight = _0xPage("Combat", _0xTabIcons.Combat)
+local MoveLeft, MoveRight = _0xPage("Movement", _0xTabIcons.Movement)
+local VisLeft, VisRight = _0xPage("Visuals", _0xTabIcons.Visuals)
+local SettingsLeft, SettingsRight = _0xPage("Settings", _0xTabIcons.Settings)
+_0xSetActivePage("Home")
+
+local ProfileCard = _0xCard(HomeLeft, "Roblox Profile")
+local ProfileRow = _0xNew("Frame", { Size = UDim2.new(1, -4, 0, 74), Position = UDim2.fromOffset(2, 0), BackgroundColor3 = _0xCfg.Palette.ControlBg, BorderSizePixel = 0, Parent = ProfileCard })
+_0xRnd(ProfileRow, 6) _0xStk(ProfileRow, _0xCfg.Palette.Border, 1)
+local AvatarCircle = _0xNew("Frame", { Size = UDim2.fromOffset(56, 56), Position = UDim2.new(0, 9, 0.5, -28), BackgroundColor3 = _0xCfg.Palette.CardBg, BorderSizePixel = 0, Parent = ProfileRow })
+_0xRnd(AvatarCircle, 999) _0xStk(AvatarCircle, _0xCfg.Palette.Accent, 1.5)
+local AvatarImage = _0xNew("ImageLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Image = string.format("rbxthumb://type=AvatarHeadShot&id=%d&w=150&h=150", math.max(1, _0xLP and _0xLP.UserId or 1)), ScaleType = Enum.ScaleType.Crop, Parent = AvatarCircle })
+_0xRnd(AvatarImage, 999)
+_0xNew("TextLabel", { Size = UDim2.new(1, -78, 0, 20), Position = UDim2.fromOffset(74, 10), BackgroundTransparency = 1, Font = _0xCfg.Brand.Font, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = _0xCfg.Palette.Text, Text = (_0xLP and _0xLP.Name or "Player") .. " (@" .. (_0xLP and _0xLP.Name or "Player") .. ")", Parent = ProfileRow })
+local RegionTimeLabel = _0xNew("TextLabel", { Size = UDim2.new(1, -78, 0, 18), Position = UDim2.fromOffset(74, 31), BackgroundTransparency = 1, Font = _0xCfg.Brand.SubFont, TextSize = 11, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = _0xCfg.Palette.AccentGlow, Text = "Region Time: --:--:--", Parent = ProfileRow })
+local SecondsLabel = _0xNew("TextLabel", { Size = UDim2.new(1, -78, 0, 16), Position = UDim2.fromOffset(74, 50), BackgroundTransparency = 1, Font = _0xCfg.Brand.BodyFont, TextSize = 10.5, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = _0xCfg.Palette.Muted, Text = "Seconds: 00s", Parent = ProfileRow })
+
+local VersionBox = _0xNew("TextLabel", { Size = UDim2.new(1, -4, 0, 32), Position = UDim2.fromOffset(2, 0), BackgroundColor3 = _0xCfg.Palette.ControlBg, BorderSizePixel = 0, Font = _0xCfg.Brand.SubFont, TextSize = 11.5, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = _0xCfg.Palette.Text, Text = "  Namlix script version{ " .. _0xCfg.Brand.Version .. " }", Parent = ProfileCard })
+_0xRnd(VersionBox, 5) _0xStk(VersionBox, _0xCfg.Palette.Border, 1)
+
+local CreditsCard = _0xCard(HomeRight, "Credits")
+local CreditsInfo = _0xNew("TextLabel", { Size = UDim2.new(1, -4, 0, 112), Position = UDim2.fromOffset(2, 0), BackgroundColor3 = _0xCfg.Palette.ControlBg, BorderSizePixel = 0, Font = _0xCfg.Brand.BodyFont, TextSize = 11, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = _0xCfg.Palette.Text, Text = "  Script: Namelix-Dahood\n  Version: { " .. _0xCfg.Brand.Version .. " }\n  Author: " .. _0xCfg.Brand.Credits .. "\n  Region: " .. _0xCfg.Brand.Region .. ", " .. _0xCfg.Brand.Country .. "\n  Features: Hard Lock, ESP Players, Chams, Hitbox ESP, Auto Macro, ATM Farm", Parent = CreditsCard })
+_0xRnd(CreditsInfo, 5) _0xStk(CreditsInfo, _0xCfg.Palette.Border, 1)
+
+local function _0xClock()
+	local nowUtc = os.time()
+	local lt, ut = os.date("*t", nowUtc), os.date("!*t", nowUtc)
+	local offsetHours = (lt and ut) and math.floor((os.time(lt) - os.time(ut)) / 3600 + 0.5) or 0
+	RegionTimeLabel.Text = string.format("Region Time: %s (UTC%s%d)", os.date("%H:%M:%S", nowUtc), offsetHours >= 0 and "+" or "", offsetHours)
+	SecondsLabel.Text = string.format("Seconds: %ss", os.date("%S", nowUtc))
+end
+_0xClock()
+
+local HitboxCard = _0xCard(CombatLeft, "Hitbox Expander")
+local setHitboxEnabled = _0xSwitchRow(HitboxCard, "Enable Hitboxes", _0xCfg.Hitbox.Enabled, function(v) _0xCfg.Hitbox.Enabled = v _0xSyncG() if v then _0xApplyBoxes() else _0xRestAll() end end)
+local setHitboxSize = _0xSliderRow(HitboxCard, "Hitbox Size", 4, 40, 1, _0xCfg.Hitbox.Size, function(v) _0xCfg.Hitbox.Size = v _0xSyncG() _0xApplyBoxes() end)
+local setTargetPart = _0xDropdownRow(HitboxCard, "Target Part", _0xAim.TargetParts, _0xCfg.Hitbox.TargetPart, function(v) _0xRestAll() _0xCfg.Hitbox.TargetPart = v _0xSyncG() _0xApplyBoxes() _0xUpdateEsp() end)
+local setHitboxTrans = _0xSliderRow(HitboxCard, "Hitbox Transparency", 0, 1, 0.05, _0xCfg.Hitbox.Transparency, function(v) _0xCfg.Hitbox.Transparency = v _0xApplyBoxes() end)
+local setHitboxVis = _0xSwitchRow(HitboxCard, "Show Hitbox Visuals", _0xCfg.Hitbox.ShowVisuals, function(v) _0xCfg.Hitbox.ShowVisuals = v _0xApplyBoxes() end)
+local setHitboxDowned = _0xSwitchRow(HitboxCard, "Off When Downed / Red HP", _0xCfg.Hitbox.DisableWhenDowned, function(v) _0xCfg.Hitbox.DisableWhenDowned = v _0xApplyBoxes() end)
+local setHitboxLowHp = _0xSliderRow(HitboxCard, "Red HP Threshold", 0.05, 0.5, 0.05, _0xCfg.Hitbox.LowHpRatio, function(v) _0xCfg.Hitbox.LowHpRatio = v _0xApplyBoxes() end)
+
+local LockCard = _0xCard(CombatRight, "AimLock & Checks")
+local setAimLock = _0xSwitchRow(LockCard, "Enable AimLock", _0xCfg.AimLock, function(v) _0xCfg.AimLock = v if not v then _0xClrLock() end _0xSyncG() end)
+local setHardLock = _0xSwitchRow(LockCard, "Hard Lock (Snap)", _0xCfg.HardLock, function(v) _0xCfg.HardLock = v end)
+local setStickyLock = _0xSwitchRow(LockCard, "Sticky Player Lock", _0xCfg.StickyLock, function(v) _0xCfg.StickyLock = v if not v then _0xClrLock() end end)
+local setSmoothing = _0xSliderRow(LockCard, "Smoothing", 0.02, 1, 0.02, _0xCfg.AimSmoothing, function(v) _0xCfg.AimSmoothing = v _0xSyncG() end)
+local setStrength = _0xSliderRow(LockCard, "Lock Strength", 0.1, 1, 0.05, _0xCfg.AimStrength, function(v) _0xCfg.AimStrength = v _0xSyncG() end)
+local setPrediction = _0xSliderRow(LockCard, "Prediction", 0.05, 0.3, 0.005, _0xCfg.Prediction, function(v) _0xCfg.Prediction = v _0xSyncG() end)
+local setFov = _0xSliderRow(LockCard, "FOV Radius", 40, 300, 5, _0xR.FovRadius, function(v) _0xR.FovRadius = v _0xFov.Size = UDim2.fromOffset(v * 2, v * 2) end)
+local setKeybind = _0xDropdownRow(LockCard, "AimLock Keybind", { "E", "Q", "C", "X" }, "E", function(v) _0xCfg.AimLockKeybind = Enum.KeyCode[v] _0xSyncG() end)
+local setHoldMode = _0xSwitchRow(LockCard, "Hold Keybind To Lock", _0xCfg.AimLockHoldMode, function(v) _0xCfg.AimLockHoldMode = v end)
+local setSkipKo = _0xSwitchRow(LockCard, "Skip K.O.", _0xCfg.SkipKO, function(v) _0xCfg.SkipKO = v end)
+local setSkipGrab = _0xSwitchRow(LockCard, "Skip Grabbed", _0xCfg.SkipGrabbed, function(v) _0xCfg.SkipGrabbed = v end)
+
+local MoveCard = _0xCard(MoveLeft, "Character Movement")
+local setSpeedEn = _0xSwitchRow(MoveCard, "WalkSpeed", _0xCfg.Movement.SpeedEnabled, function(v) _0xCfg.Movement.SpeedEnabled = v _0xResetWalkSpeedIfIdle() end)
+local setSpeedVal = _0xSliderRow(MoveCard, "Speed Value", 16, 45, 1, _0xCfg.Movement.WalkSpeed, function(v) _0xCfg.Movement.WalkSpeed = v end)
+local setAutoMacro = _0xSwitchRow(MoveCard, "Auto Macro (if your lazy)", _0xCfg.Movement.AutoMacroEnabled, function(v) _0xSetAutoMacro(v) end)
+local setMacroSpeed = _0xSliderRow(MoveCard, "Macro Speed", 50, 260, 5, _0xCfg.Movement.MacroSpeed, function(v) _0xCfg.Movement.MacroSpeed = v end)
+local setJumpEn = _0xSwitchRow(MoveCard, "JumpPower", _0xCfg.Movement.JumpEnabled, function(v) _0xCfg.Movement.JumpEnabled = v if not v and _0xLP.Character then local h = _0xLP.Character:FindFirstChildOfClass(_0xS(25)) if h then h.JumpPower = 50 end end end)
+local setJumpVal = _0xSliderRow(MoveCard, "Jump Value", 50, 105, 1, _0xCfg.Movement.JumpPower, function(v) _0xCfg.Movement.JumpPower = v end)
+
+local ClipCard = _0xCard(MoveRight, "Collision")
+local setNoclip = _0xSwitchRow(ClipCard, "Noclip", _0xCfg.Movement.NoclipEnabled, function(v)
+	_0xCfg.Movement.NoclipEnabled = v
+	if not v then
+		for part, prev in pairs(_0xR.PartCollisionCache) do if part and part.Parent then part.CanCollide = prev end end
+		table.clear(_0xR.PartCollisionCache)
+	end
+end)
+
+local AtmCard = _0xCard(MoveRight, "Auto Farm ATM")
+local AtmStatusLabel = _0xNew("TextLabel", { Size = UDim2.new(1, -4, 0, 22), Position = UDim2.fromOffset(2, 0), BackgroundColor3 = _0xCfg.Palette.ControlBg, BorderSizePixel = 0, Font = _0xCfg.Brand.SubFont, TextSize = 10.5, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = _0xCfg.Palette.Muted, Text = "  ATM Status: Idle", Parent = AtmCard })
+_0xRnd(AtmStatusLabel, 5) _0xStk(AtmStatusLabel, _0xCfg.Palette.Border, 1)
+
+local setAtmInterval = _0xSliderRow(AtmCard, "Punch Delay", 0.04, 1, 0.02, _0xCfg.AutoFarmAtm.PunchInterval, function(v) _0xCfg.AutoFarmAtm.PunchInterval = v end)
+local setAtmClicks = _0xSliderRow(AtmCard, "Repeat Clicks", 1, 10, 1, _0xCfg.AutoFarmAtm.RepeatClicks, function(v) _0xCfg.AutoFarmAtm.RepeatClicks = v end)
+local setAtmCooldown = _0xSliderRow(AtmCard, "2-ATM Cooldown (s)", 1, 30, 1, _0xCfg.AutoFarmAtm.BatchCooldown, function(v) _0xCfg.AutoFarmAtm.BatchCooldown = v end)
+local setAtmWait = _0xSliderRow(AtmCard, "Empty Wait (s)", 0.5, 15, 0.5, _0xCfg.AutoFarmAtm.WaitWhenEmpty, function(v) _0xCfg.AutoFarmAtm.WaitWhenEmpty = v end)
+local setAtmRadius = _0xSliderRow(AtmCard, "Cash Radius", 8, 40, 1, _0xCfg.AutoFarmAtm.CollectRadius, function(v) _0xCfg.AutoFarmAtm.CollectRadius = v end)
+local setAtmEquip = _0xSwitchRow(AtmCard, "Auto Equip Combat", _0xCfg.AutoFarmAtm.EquipCombat, function(v) _0xCfg.AutoFarmAtm.EquipCombat = v end)
+local setAtmSeats = _0xSwitchRow(AtmCard, "Remove Seats", _0xCfg.AutoFarmAtm.ClearSeats, function(v) _0xCfg.AutoFarmAtm.ClearSeats = v if v then _0xR.SeatsCleared = false end end)
+local setAtmHook = _0xSwitchRow(AtmCard, "MainEvent Guard", _0xCfg.AutoFarmAtm.HookMainEvent, function(v) _0xCfg.AutoFarmAtm.HookMainEvent = v if v then _0xHookFarm() end end)
+local setAutoFarmAtm = _0xSwitchRow(AtmCard, "Auto Farm ATM", _0xCfg.AutoFarmAtm.Enabled, function(v)
+	_0xCfg.AutoFarmAtm.Enabled = v
+	if shared then shared.MoneyFarm = v end
+	_0xR.AtmFarmToken = _0xR.AtmFarmToken + 1
+	local token = _0xR.AtmFarmToken
+	if not v then _0xR.AtmStatusText = "Idle" AtmStatusLabel.Text = "  ATM Status: Idle" return end
+	if _0xCfg.AutoFarmAtm.HookMainEvent then _0xHookFarm() end
+	if _0xCfg.AutoFarmAtm.ClearSeats then _0xR.SeatsCleared = false _0xClearSeats() end
+	task.spawn(function()
+		local batchCount = 0
+		while _0xCfg.AutoFarmAtm.Enabled and _0xR.AtmFarmToken == token and not _0xR.IsUnloaded do
+			_0xR.AtmStatusText = "Farming ATM..."
+			AtmStatusLabel.Text = "  ATM Status: " .. _0xR.AtmStatusText
+			local ok, status = _0xAtmCycle(token)
+			if not _0xCfg.AutoFarmAtm.Enabled or _0xR.AtmFarmToken ~= token or _0xR.IsUnloaded then break end
+			_0xR.AtmStatusText = status
+			AtmStatusLabel.Text = "  ATM Status: " .. status
+			if ok then
+				batchCount = batchCount + 1
+				if batchCount >= 2 then
+					batchCount = 0
+					local cd = math.max(1, _0xCfg.AutoFarmAtm.BatchCooldown or 8)
+					for rem = cd, 1, -1 do
+						if not _0xCfg.AutoFarmAtm.Enabled or _0xR.AtmFarmToken ~= token or _0xR.IsUnloaded then break end
+						AtmStatusLabel.Text = string.format("  ATM Status: Cooldown %ds", rem)
+						task.wait(1)
+					end
+				else
+					task.wait(0.25)
+				end
+			else
+				task.wait(_0xCfg.AutoFarmAtm.WaitWhenEmpty)
+			end
+		end
+		_0xR.AtmStatusText = "Idle"
+		AtmStatusLabel.Text = "  ATM Status: Idle"
+	end)
+end)
+
+local VisCard = _0xCard(VisLeft, "ESP & Overlay")
+local setEsp = _0xSwitchRow(VisCard, "Player ESP", _0xCfg.Visuals.EspEnabled, function(v) _0xCfg.Visuals.EspEnabled = v _0xUpdateEsp() end)
+local setChams = _0xSwitchRow(VisCard, "Player Chams", _0xCfg.Visuals.ChamsEnabled, function(v) _0xCfg.Visuals.ChamsEnabled = v _0xUpdateEsp() end)
+local setHitboxEsp = _0xSwitchRow(VisCard, "Hitbox ESP", _0xCfg.Visuals.HitboxEspEnabled, function(v) _0xCfg.Visuals.HitboxEspEnabled = v _0xUpdateEsp() end)
+local setKoTags = _0xSwitchRow(VisCard, "K.O. Tags", _0xCfg.Visuals.KoTags, function(v) _0xCfg.Visuals.KoTags = v _0xUpdateEsp() end)
+local setShowFov = _0xSwitchRow(VisCard, "Show FOV Ring", _0xCfg.ShowFov, function(v) _0xCfg.ShowFov = v end)
+local setShowDot = _0xSwitchRow(VisCard, "Show Target Dot", _0xCfg.ShowTargetDot, function(v) _0xCfg.ShowTargetDot = v end)
+
+local CameraCard = _0xCard(SettingsLeft, "FOV")
+local setFovEnabled = _0xSwitchRow(CameraCard, "Custom FOV", _0xCfg.Camera.FovEnabled, function(v) _0xCfg.Camera.FovEnabled = v if not v and _0xSrv.Workspace.CurrentCamera then _0xSrv.Workspace.CurrentCamera.FieldOfView = 70 end end)
+local setCameraFov = _0xSliderRow(CameraCard, "FOV", 50, 120, 1, _0xCfg.Camera.FieldOfView, function(v) _0xCfg.Camera.FieldOfView = v if _0xCfg.Camera.FovEnabled and _0xSrv.Workspace.CurrentCamera then _0xSrv.Workspace.CurrentCamera.FieldOfView = v end end)
+
+local SettingsCard = _0xCard(SettingsLeft, "Audio & Layout")
+local setAudioEn = _0xSwitchRow(SettingsCard, "UI Click Sounds", _0xCfg.Audio.Enabled, function(v) _0xCfg.Audio.Enabled = v if v then _0xPlay(_0xCfg.Audio.ToggleOnPitch, 1) end end)
+local setAudioVol = _0xSliderRow(SettingsCard, "Click Volume", 0, 1.5, 0.05, _0xCfg.Audio.Volume, function(v) _0xCfg.Audio.Volume = v end)
+_0xActionRow(SettingsCard, "Toggle Compact Mobile Size", function()
+	local targetBase = (_0xWin.Size.X.Offset <= _0xCfg.MobileCompactSize.X.Offset + 10) and _0xCfg.WindowSize or _0xCfg.MobileCompactSize
+	_0xWin.AnchorPoint = Vector2.new(0.5, 0.5)
+	_0xWin.Position = UDim2.fromScale(0.5, 0.5)
+	_0xWin.Size = _0xFitSize(targetBase)
+end)
+_0xActionRow(SettingsCard, "Unload Namelix", function()
+	if getgenv and getgenv()[_0xS(10)] then getgenv()[_0xS(10)]() end
+end)
+
+local ConfigCard = _0xCard(SettingsRight, "Configs")
+local ConfigNameWrap = _0xNew("Frame", { Size = UDim2.new(1, -4, 0, 28), Position = UDim2.fromOffset(2, 0), BackgroundColor3 = _0xCfg.Palette.ControlBg, BorderSizePixel = 0, Parent = ConfigCard })
+_0xRnd(ConfigNameWrap, 5) _0xStk(ConfigNameWrap, _0xCfg.Palette.Border, 1)
+local ConfigNameBox = _0xNew("TextBox", { Size = UDim2.new(1, -16, 1, 0), Position = UDim2.fromOffset(8, 0), BackgroundTransparency = 1, Font = _0xCfg.Brand.BodyFont, TextSize = 11.5, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = _0xCfg.Palette.Text, PlaceholderText = "Name your config...", PlaceholderColor3 = _0xCfg.Palette.Muted, ClearTextOnFocus = false, Text = _0xR.ConfigName, Parent = ConfigNameWrap })
+local ConfigListScroll = _0xNew("ScrollingFrame", { Size = UDim2.new(1, -4, 0, 124), Position = UDim2.fromOffset(2, 0), BackgroundColor3 = _0xCfg.Palette.ControlBg, BorderSizePixel = 0, ScrollBarThickness = 3, ScrollBarImageColor3 = _0xCfg.Palette.Border, AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), Parent = ConfigCard })
+_0xRnd(ConfigListScroll, 5) _0xStk(ConfigListScroll, _0xCfg.Palette.Border, 1)
+_0xNew("UIListLayout", { Padding = UDim.new(0, 4), Parent = ConfigListScroll })
+
+local RefreshConfigList = nil
+_0xActionRow(ConfigCard, "Create Config", function() ConfigNameBox.Text = _0xSaveCfg(ConfigNameBox.Text) if RefreshConfigList then RefreshConfigList() end end)
+_0xActionRow(ConfigCard, "Load Config", function() if _0xLoadCfg(_0xR.SelectedConfigName or ConfigNameBox.Text) then ConfigNameBox.Text = _0xR.ConfigName if RefreshConfigList then RefreshConfigList() end end end)
+_0xActionRow(ConfigCard, "Reset Defaults", function()
+	_0xApplyCfg({
+		Hitbox = { Enabled = true, Size = 20, TargetPart = _0xS(19), Transparency = 0.5, ShowVisuals = true, DisableWhenDowned = true, LowHpRatio = 0.25 },
+		AimLock = true, HardLock = true, Prediction = 0.165, AimSmoothing = 1, AimStrength = 1, StickyLock = true, AimLockKeybind = "E", AimLockHoldMode = true,
+		FovRadius = 115, ShowFov = true, ShowTargetDot = true, SkipKO = true, SkipGrabbed = true,
+		Movement = { SpeedEnabled = false, WalkSpeed = 28, JumpEnabled = false, JumpPower = 65, NoclipEnabled = false, AutoMacroEnabled = false, MacroSpeed = 120 },
+		Visuals = { EspEnabled = true, ChamsEnabled = true, HitboxEspEnabled = true, KoTags = true }, Camera = { FovEnabled = false, FieldOfView = 70 },
+		AutoFarmAtm = { Enabled = false, PunchInterval = 0.08, WaitWhenEmpty = 1, CollectRadius = 18, EquipCombat = true, ClearSeats = true, HookMainEvent = true, RepeatClicks = 4, BatchCooldown = 8 },
+		Audio = { Enabled = true, Volume = 0.45 },
+	})
+end)
+
+RefreshConfigList = function()
+	for _, ch in ipairs(ConfigListScroll:GetChildren()) do if ch:IsA("TextButton") or ch:IsA("TextLabel") then ch:Destroy() end end
+	local names = _0xListCfgs()
+	if #names == 0 then
+		_0xNew("TextLabel", { Size = UDim2.new(1, 0, 0, 26), BackgroundTransparency = 1, Font = _0xCfg.Brand.BodyFont, TextSize = 11, TextColor3 = _0xCfg.Palette.Muted, Text = "No configs", Parent = ConfigListScroll })
+		return
+	end
+	for _, cfgName in ipairs(names) do
+		local sel = (_0xR.SelectedConfigName == cfgName)
+		local item = _0xNew("TextButton", { Size = UDim2.new(1, 0, 0, 26), BackgroundColor3 = sel and _0xCfg.Palette.Accent or _0xCfg.Palette.CardBg, Font = _0xCfg.Brand.BodyFont, TextSize = 11, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = _0xCfg.Palette.Text, Text = "  " .. cfgName, AutoButtonColor = false, Parent = ConfigListScroll })
+		_0xRnd(item, 5)
+		_0xConn(item.MouseButton1Click:Connect(function() _0xR.SelectedConfigName, ConfigNameBox.Text = cfgName, cfgName _0xPlay(_0xCfg.Audio.ClickPitch, 0.9) RefreshConfigList() end))
+	end
+end
+RefreshConfigList()
+
+table.insert(_0xR.ControlUpdaters, function()
+	setHitboxEnabled(_0xCfg.Hitbox.Enabled, false) setHitboxSize(_0xCfg.Hitbox.Size, false) setTargetPart(_0xCfg.Hitbox.TargetPart, false)
+	setHitboxTrans(_0xCfg.Hitbox.Transparency, false) setHitboxVis(_0xCfg.Hitbox.ShowVisuals, false) setHitboxDowned(_0xCfg.Hitbox.DisableWhenDowned, false)
+	setHitboxLowHp(_0xCfg.Hitbox.LowHpRatio, false) setAimLock(_0xCfg.AimLock, false) setHardLock(_0xCfg.HardLock, false) setStickyLock(_0xCfg.StickyLock, false)
+	setSmoothing(_0xCfg.AimSmoothing, false) setStrength(_0xCfg.AimStrength, false) setPrediction(_0xCfg.Prediction, false)
+	setFov(_0xR.FovRadius, false) setKeybind(_0xCfg.AimLockKeybind.Name, false) setHoldMode(_0xCfg.AimLockHoldMode, false)
+	setSkipKo(_0xCfg.SkipKO, false) setSkipGrab(_0xCfg.SkipGrabbed, false) setSpeedEn(_0xCfg.Movement.SpeedEnabled, false)
+	setSpeedVal(_0xCfg.Movement.WalkSpeed, false) setAutoMacro(_0xCfg.Movement.AutoMacroEnabled, false) setMacroSpeed(_0xCfg.Movement.MacroSpeed, false)
+	setJumpEn(_0xCfg.Movement.JumpEnabled, false) setJumpVal(_0xCfg.Movement.JumpPower, false)
+	setNoclip(_0xCfg.Movement.NoclipEnabled, false)
+	setAtmInterval(_0xCfg.AutoFarmAtm.PunchInterval, false) setAtmClicks(_0xCfg.AutoFarmAtm.RepeatClicks, false) setAtmCooldown(_0xCfg.AutoFarmAtm.BatchCooldown, false)
+	setAtmWait(_0xCfg.AutoFarmAtm.WaitWhenEmpty, false) setAtmRadius(_0xCfg.AutoFarmAtm.CollectRadius, false)
+	setAtmEquip(_0xCfg.AutoFarmAtm.EquipCombat, false) setAtmSeats(_0xCfg.AutoFarmAtm.ClearSeats, false) setAtmHook(_0xCfg.AutoFarmAtm.HookMainEvent, false)
+	setAutoFarmAtm(_0xCfg.AutoFarmAtm.Enabled, false) setEsp(_0xCfg.Visuals.EspEnabled, false) setChams(_0xCfg.Visuals.ChamsEnabled, false)
+	setHitboxEsp(_0xCfg.Visuals.HitboxEspEnabled, false) setKoTags(_0xCfg.Visuals.KoTags, false)
+	setShowFov(_0xCfg.ShowFov, false) setShowDot(_0xCfg.ShowTargetDot, false) setFovEnabled(_0xCfg.Camera.FovEnabled, false)
+	setCameraFov(_0xCfg.Camera.FieldOfView, false) setAudioEn(_0xCfg.Audio.Enabled, false) setAudioVol(_0xCfg.Audio.Volume, false)
+	_0xSyncMacroBtn()
+end)
+
+for _, plr in ipairs(_0xSrv.Players:GetPlayers()) do _0xWatchBox(plr) _0xHookEsp(plr) end
+_0xApplyBoxes()
+_0xUpdateEsp()
+_0xSyncMacroBtn()
+
+_0xConn(_0xSrv.Players.PlayerAdded:Connect(function(plr) _0xWatchBox(plr) _0xHookEsp(plr) _0xUpdateEsp() end))
+_0xConn(_0xSrv.Players.PlayerRemoving:Connect(function(plr) if _0xR.LockedTargetPlayer == plr then _0xClrLock() end _0xClearEspForPlayer(plr) end))
+
+local function _0xSyncLockBtn()
+	if _0xR.AimLockEngaged then
+		_0xLockBtn.Text, _0xLockBtn.BackgroundColor3, _0xLockStk.Color = "LOCK: ON", _0xCfg.Palette.NeonActive, _0xCfg.Palette.NeonPulse
+	else
+		_0xLockBtn.Text, _0xLockBtn.BackgroundColor3, _0xLockStk.Color = "LOCK: OFF", _0xCfg.Palette.TopBg, _0xCfg.Palette.Border
+	end
+end
+
+_0xConn(_0xLockBtn.MouseButton1Click:Connect(function()
+	_0xR.AimLockEngaged = not _0xR.AimLockEngaged
+	if not _0xR.AimLockEngaged then _0xClrLock() end
+	_0xPlay(_0xR.AimLockEngaged and _0xCfg.Audio.ToggleOnPitch or _0xCfg.Audio.ToggleOffPitch, 1)
+	_0xSyncLockBtn()
+	_0xFlashNeon(_0xLockStk, nil, nil, _0xCfg.Palette.NeonPulse, _0xR.AimLockEngaged and _0xCfg.Palette.NeonActive or _0xCfg.Palette.Border)
+end))
+_0xConn(_0xSrv.UserInputService.InputBegan:Connect(function(inp, processed) if processed or inp.KeyCode ~= _0xCfg.AimLockKeybind then return end if _0xCfg.AimLockHoldMode then _0xR.AimLockEngaged = true else _0xR.AimLockEngaged = not _0xR.AimLockEngaged if not _0xR.AimLockEngaged then _0xClrLock() end end _0xSyncLockBtn() end))
+_0xConn(_0xSrv.UserInputService.InputEnded:Connect(function(inp) if inp.KeyCode == _0xCfg.AimLockKeybind and _0xCfg.AimLockHoldMode then _0xR.AimLockEngaged = false _0xClrLock() _0xSyncLockBtn() end end))
+
+local _0xSearchModes = { "", "hitbox", "aim", "speed", "macro", "atm", "esp", "chams" }
+local _0xSearchIdx = 1
+_0xConn(_0xSrch.MouseButton1Click:Connect(function()
+	_0xSearchIdx = (_0xSearchIdx % #_0xSearchModes) + 1
+	local q = _0xSearchModes[_0xSearchIdx]
+	_0xR.SearchQuery = q
+	_0xSrch.Text = (q == "") and "Search.." or ("Search: " .. q)
+	_0xSrch.TextColor3 = (q == "") and _0xCfg.Palette.Muted or _0xCfg.Palette.AccentGlow
+	for _, item in ipairs(_0xR.RowRegistry) do item.Row.Visible = (q == "" or item.Key:find(q, 1, true) ~= nil) end
+	_0xPlay(_0xCfg.Audio.ClickPitch, 1)
+end))
+
+_0xConn(_0xSrv.RunService.Heartbeat:Connect(function(dt)
+	if _0xR.IsUnloaded then return end
+	_0xUpdLock()
+
+	if _0xCfg.Movement.AutoMacroEnabled and _0xR.MacroActive then
+		local ch = _0xLP.Character
+		local hm = ch and ch:FindFirstChildOfClass(_0xS(25))
+		local hrp = ch and ch:FindFirstChild(_0xS(19))
+		if hm and hrp then
+			local moveDir = hm.MoveDirection
+			if moveDir.Magnitude > 0.05 then
+				local macroSpd = math.max(_0xCfg.Movement.MacroSpeed or 120, 40)
+				local step = moveDir.Unit * macroSpd * math.clamp(dt, 0, 0.05)
+				hrp.CFrame = hrp.CFrame + Vector3.new(step.X, 0, step.Z)
+				hrp.AssemblyLinearVelocity = Vector3.new(moveDir.X * macroSpd, hrp.AssemblyLinearVelocity.Y, moveDir.Z * macroSpd)
+			end
+		end
+	end
+
+	_0xR.ClockAccum = _0xR.ClockAccum + dt
+	if _0xR.ClockAccum >= 1 then _0xR.ClockAccum = 0 _0xClock() end
+	_0xR.HitboxApplyClock = _0xR.HitboxApplyClock + dt
+	if _0xR.HitboxApplyClock >= 0.35 then _0xR.HitboxApplyClock = 0 if _0xCfg.Hitbox.Enabled then _0xApplyBoxes() end end
+	_0xR.EspClock = _0xR.EspClock + dt
+	if _0xR.EspClock >= 0.15 then _0xR.EspClock = 0 _0xUpdateEsp() end
+end))
+
+_0xConn(_0xSrv.RunService:BindToRenderStep("NamelixAimLock", Enum.RenderPriority.Camera.Value + 1, function(dt)
+	if _0xR.IsUnloaded then return end
+	local cam = _0xSrv.Workspace.CurrentCamera
+	_0xFov.Visible = _0xCfg.ShowFov and _0xCfg.AimLock
+	if cam and _0xCfg.Camera.FovEnabled then cam.FieldOfView = _0xCfg.Camera.FieldOfView end
+	local ch = _0xLP.Character
+	local hm = ch and ch:FindFirstChildOfClass(_0xS(25))
+	if hm then
+		if _0xCfg.Movement.AutoMacroEnabled and _0xR.MacroActive then
+			hm.WalkSpeed = math.max(_0xCfg.Movement.MacroSpeed or 120, _0xCfg.Movement.WalkSpeed)
+		elseif _0xCfg.Movement.SpeedEnabled then
+			hm.WalkSpeed = _0xCfg.Movement.WalkSpeed
+		end
+		if _0xCfg.Movement.JumpEnabled then hm.UseJumpPower, hm.JumpPower = true, _0xCfg.Movement.JumpPower end
+	end
+	local held = _0xSrv.UserInputService:IsKeyDown(_0xCfg.AimLockKeybind)
+	local act = _0xCfg.AimLock and (_0xR.AimLockEngaged or (_0xCfg.AimLockHoldMode and held))
+	local tp = _0xCfg.StickyLock and _0xR.LockedTargetPlayer or _0xAim.Selected
+	local tpart = _0xCfg.StickyLock and _0xR.LockedTargetPart or _0xAim.SelectedPart
+	if act and tp and tpart and tpart.Parent and cam then
+		if _0xTargetable(tp, cam, false) then
+			if not _0xR.SavedCameraType then
+				_0xR.SavedCameraType = cam.CameraType
+			end
+			if cam.CameraType ~= Enum.CameraType.Custom then
+				cam.CameraType = Enum.CameraType.Custom
+			end
+			local pos = tpart.Position + (tpart.AssemblyLinearVelocity * _0xCfg.Prediction)
+			local hardGoal = CFrame.lookAt(cam.CFrame.Position, pos)
+			if _0xCfg.HardLock then
+				cam.CFrame = hardGoal
+			else
+				local alpha = math.clamp(_0xCfg.AimSmoothing * _0xCfg.AimStrength * math.clamp((dt or (1 / 60)) * 60, 0.25, 2.5), 0.01, 1)
+				cam.CFrame = cam.CFrame:Lerp(hardGoal, alpha)
+			end
+			_0xFovStk.Color = _0xCfg.Palette.NeonActive
+		else
+			_0xClrLock()
+			_0xFovStk.Color = _0xCfg.Palette.Accent
+		end
+	else
+		_0xRestoreCamType()
+		_0xFovStk.Color = _0xCfg.Palette.Accent
+	end
+	if _0xCfg.ShowTargetDot and tpart and tpart.Parent and cam then
+		local pos = tpart.Position + (tpart.AssemblyLinearVelocity * _0xCfg.Prediction)
+		local vp, vis = cam:WorldToViewportPoint(pos)
+		_0xDot.Visible = vis and vp.Z > 0
+		if _0xDot.Visible then _0xDot.Position = UDim2.fromOffset(vp.X, vp.Y) end
+	else
+		_0xDot.Visible = false
+	end
+end))
+
+_0xConn(_0xSrv.RunService.Stepped:Connect(function()
+	if not _0xCfg.Movement.NoclipEnabled or _0xR.IsUnloaded then return end
+	local ch = _0xLP.Character
+	if not ch then return end
+	for _, part in ipairs(ch:GetDescendants()) do
+		if part:IsA("BasePart") then
+			if _0xR.PartCollisionCache[part] == nil then _0xR.PartCollisionCache[part] = part.CanCollide end
+			part.CanCollide = false
+		end
+	end
+end))
+
+local function _0xCleanup()
+	if _0xR.IsUnloaded then return end
+	_0xR.IsUnloaded = true
+	_0xCfg.Hitbox.Enabled, _0xCfg.AimLock, _0xCfg.AutoFarmAtm.Enabled = false, false, false
+	_0xCfg.Movement.AutoMacroEnabled = false
+	_0xR.MacroActive = false
+	_0xMacroBtn.Visible = false
+	if shared then shared.MoneyFarm = false end
+	_0xR.AtmFarmToken = _0xR.AtmFarmToken + 1
+	_0xClrLock()
+	_0xSyncG()
+	pcall(function() _0xSrv.RunService:UnbindFromRenderStep("NamelixAimLock") end)
+	_0xRestAll()
+	_0xClearEsp()
+	for part, prev in pairs(_0xR.PartCollisionCache) do if part and part.Parent then part.CanCollide = prev end end
+	table.clear(_0xR.PartCollisionCache)
+	for _, c in ipairs(_0xR.Connections) do if c.Connected then c:Disconnect() end end
+	table.clear(_0xR.Connections)
+	local ch = _0xLP.Character
+	local hm = ch and ch:FindFirstChildOfClass(_0xS(25))
+	if hm then hm.WalkSpeed, hm.JumpPower = 16, 50 end
+	if _0xSrv.Workspace.CurrentCamera then _0xSrv.Workspace.CurrentCamera.FieldOfView = 70 end
+	for _, inst in ipairs(_0xR.Instances) do pcall(function() inst:Destroy() end) end
+	table.clear(_0xR.Instances)
+end
+
+if getgenv then getgenv()[_0xS(10)] = _0xCleanup end
+
+_0xConn(_0xMin.MouseButton1Click:Connect(function() _0xPlay(_0xCfg.Audio.ToggleOffPitch, 0.9) _0xWin.Visible, _0xPill.Visible = false, true end))
+_0xConn(_0xPillBtn.MouseButton1Click:Connect(function() _0xPlay(_0xCfg.Audio.ToggleOnPitch, 0.9) _0xWin.Visible, _0xPill.Visible = true, false end))
+_0xConn(_0xCls.MouseButton1Click:Connect(function() _0xPlay(_0xCfg.Audio.ToggleOffPitch, 1) _0xCleanup() end))
+
+do
+	local presets = {}
+	for i = 1, 24 do
+		presets[i] = {
+			Slot = i,
+			Label = string.format("ProfileSlot_%02d", i),
+			Hitbox = {
+				Enabled = (i % 2) == 1,
+				Size = 12 + (i % 18),
+				Transparency = 0.25 + (i % 6) * 0.1,
+				ShowVisuals = true,
+				DisableWhenDowned = true,
+				LowHpRatio = 0.25,
+			},
+			Aim = {
+				Enabled = true,
+				HardLock = (i % 3) == 0,
+				Prediction = 0.12 + (i % 8) * 0.01,
+				Smoothing = 0.15 + (i % 7) * 0.1,
+				Strength = 0.5 + (i % 5) * 0.1,
+				FovRadius = 85 + (i * 5) % 140,
+			},
+			Movement = {
+				SpeedEnabled = false,
+				WalkSpeed = 20 + (i % 16),
+				JumpEnabled = false,
+				JumpPower = 55 + (i % 25),
+				MacroSpeed = 90 + (i * 7) % 140,
+			},
+		}
+	end
+	_0xR.PresetSlots = presets
+end
